@@ -1,4 +1,3 @@
-// Local read-only preview while the shared server and login are under development.
 const express = require('express')
 const { createActivityRouter } = require('../routes/activity')
 

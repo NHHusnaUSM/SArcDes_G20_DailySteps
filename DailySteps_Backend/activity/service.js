@@ -22,7 +22,7 @@ function audio(item, text) {
 }
 
 function shuffledPictures(steps) {
-  // Shuffle a public projection, never the ordered tutorial held by the repository.
+  // Shuffle a copy so the tutorial stays in order.
   const pictures = steps.map(step => ({ id: step.id, image: image(step) }))
   do {
     for (let i = pictures.length - 1; i > 0; i--) {
@@ -44,8 +44,8 @@ function createActivityService(repository = createActivityRepository()) {
     if (!activity) {
       throw new ActivityError(404, 'ACTIVITY_NOT_FOUND', 'Activity not found.')
     }
-    // An external store must also supply a complete, unambiguous sequence.
-    if (activity.steps.length !== 5 || new Set(activity.steps.map(step => step.id)).size !== 5) {
+    const stepIds = activity.steps.map(step => step.id)
+    if (stepIds.length !== 5 || new Set(stepIds).size !== 5) {
       throw new Error('Expected five distinct pictures')
     }
     return activity
@@ -110,7 +110,7 @@ function createActivityService(repository = createActivityRepository()) {
       }
     },
 
-    // Server-only handoff. Performance decides how to score and store each attempt.
+    // Performance handles the score.
     async validateAttempt(attempt) {
       const { activityId, quizId, period, pictureIds } = attempt ?? {}
       const activity = await find(activityId)

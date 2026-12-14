@@ -53,7 +53,7 @@ const examples = [
   ['night', 'prepare-for-bed', 'Prepare for Bed'],
 ]
 
-test('periods follow the daily routine and filtering returns only matching activities', async () => {
+test('List periods and filter activities', async () => {
   const periods = await get('/periods')
   assert.deepEqual(periods.map(p => p.id), examples.map(([period]) => period))
   assert.deepEqual(periods.map(p => p.title), ['Morning', 'Afternoon', 'Evening', 'Night'])
@@ -66,7 +66,7 @@ test('periods follow the daily routine and filtering returns only matching activ
 })
 
 for (const [period, id, title] of examples) {
-  test(`${title} links recognition and guided steps to a shuffled five-picture quiz`, async () => {
+  test(`${title} objects, tutorial and quiz`, async () => {
     const path = `/activities/${id}`
     const activity = await get(path)
     assert.equal(activity.id, id)
@@ -111,7 +111,7 @@ for (const [period, id, title] of examples) {
   })
 }
 
-test('invalid filters and malformed IDs return JSON errors', async () => {
+test('Invalid period or ID returns 400', async () => {
   for (const filter of ['', 'midnight', 'morning&period=night']) {
     await get('/activities?period=' + filter, 400)
   }
@@ -119,14 +119,13 @@ test('invalid filters and malformed IDs return JSON errors', async () => {
   await get('/activities/%ZZ', 400)
 })
 
-test('unknown activities return a JSON 404 on every lookup route', async () => {
+test('Unknown activity returns 404', async () => {
   for (const suffix of ['', '/objects', '/tutorial', '/quiz']) {
     await get('/activities/no-such-activity' + suffix, 404)
   }
 })
 
-test('a fifth activity works in two periods through the same router and service', async t => {
-  // Test content only. The four-activity catalogue stays unchanged.
+test('Show a fifth activity in two periods', async t => {
   const extra = {
     id: 'pack-bag', title: 'Pack a Bag', periods: ['morning', 'night'], quizId: 'pack-bag-sequence',
     objects: [{

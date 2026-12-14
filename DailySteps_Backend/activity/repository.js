@@ -21,8 +21,7 @@ function requireText(item, fields, location) {
   }
 }
 
-// Missing media is normal during authoring. Published paths use the item's
-// stable ID, so a filename such as step-1.png cannot give away a quiz answer.
+// Keep step numbers out of filenames.
 function checkMedia(item, activityId) {
   const base = `/media/activities/${activityId}/${item.id}`
   for (const [field, extensions] of Object.entries({
@@ -77,7 +76,6 @@ function checkContent(activities) {
   }
 }
 
-// The service also accepts an asynchronous adapter with these two methods.
 function createActivityRepository(activities = require('./content.json')) {
   checkContent(activities)
   return {

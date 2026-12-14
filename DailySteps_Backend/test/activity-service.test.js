@@ -6,7 +6,7 @@ const content = require('../activity/content.json')
 
 const brush = content.find(activity => activity.id === 'brush-teeth')
 
-test('blank or missing files leave usable labels and narration', async () => {
+test('Keep labels and narration when media is missing', async () => {
   const activity = structuredClone(brush)
   const object = activity.objects[0]
   const step = activity.steps[0]
@@ -23,7 +23,7 @@ test('blank or missing files leave usable labels and narration', async () => {
   assert.deepEqual(steps[0].audio, { text: step.instruction, src: null })
 })
 
-test('a local asset reference follows the picture through shuffling', async () => {
+test('Shuffling keeps each picture with its ID', async () => {
   const activity = structuredClone(brush)
   const step = activity.steps[0]
   const base = `/media/activities/${activity.id}/${step.id}`
@@ -36,7 +36,7 @@ test('a local asset reference follows the picture through shuffling', async () =
   assert.equal(pictures.find(p => p.id === step.id).image.src, step.imageSrc)
 })
 
-test('invalid content fails during authoring instead of reaching the learner', () => {
+test('Reject invalid activity data', () => {
   function reject(change, message) {
     const activity = structuredClone(brush)
     change(activity)
@@ -53,7 +53,7 @@ test('invalid content fails during authoring instead of reaching the learner', (
   assert.throws(() => createActivityRepository([brush, brush]), /duplicate activity/)
 })
 
-test('an incomplete sequence from an asynchronous adapter is rejected before shuffling', async () => {
+test('Reject a quiz with missing steps', async () => {
   const service = createActivityService({
     async findById() { return { ...brush, steps: [] } },
   })
@@ -69,7 +69,7 @@ function attemptFor(activity) {
   }
 }
 
-test('a dummy Performance handler receives position checks for each try, without a score or key', async () => {
+test('Check each position again on a retry', async () => {
   const service = createActivityService()
   const received = []
   async function dummyPerformance(submission) {
@@ -87,7 +87,7 @@ test('a dummy Performance handler receives position checks for each try, without
   }
 })
 
-test('invalid quiz, period, duplicate, missing, extra and foreign pictures cannot be submitted', async () => {
+test('Reject the wrong quiz, period or set of pictures', async () => {
   const service = createActivityService()
   const attempt = attemptFor(brush)
   const ids = attempt.pictureIds
