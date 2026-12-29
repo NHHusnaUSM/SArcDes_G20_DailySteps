@@ -1,5 +1,6 @@
 const { randomInt } = require('node:crypto')
-const { createActivityRepository, periods, isPeriod, isSlug } = require('./repository')
+const { isPeriod, isSlug } = require('./activity.content')
+const activityDb = require('./activity.db')
 
 class ActivityError extends Error {
   constructor(status, code, message) {
@@ -35,7 +36,7 @@ function shuffledPictures(steps) {
   return pictures
 }
 
-function createActivityService(repository = createActivityRepository()) {
+function createActivityService(repository = activityDb) {
   async function find(id) {
     if (!isSlug(id)) {
       throw new ActivityError(400, 'INVALID_ACTIVITY_ID', 'Use a valid activity ID.')
@@ -53,7 +54,7 @@ function createActivityService(repository = createActivityRepository()) {
 
   return {
     listPeriods() {
-      return periods
+      return repository.listPeriods()
     },
 
     async listActivities(period) {
@@ -100,12 +101,12 @@ function createActivityService(repository = createActivityRepository()) {
     },
 
     async getQuiz(id) {
-      const { quizId, steps } = await find(id)
+      const { quizId, steps, quizType, prompt } = await find(id)
       return {
         activityId: id,
         quizId,
-        type: 'sequence',
-        prompt: 'Tap the pictures in order.',
+        type: quizType,
+        prompt,
         pictures: shuffledPictures(steps),
       }
     },

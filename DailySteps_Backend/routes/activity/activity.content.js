@@ -76,16 +76,21 @@ function checkContent(activities) {
   }
 }
 
-function createActivityRepository(activities = require('./content.json')) {
+// Only tests use the in-memory catalogue. Requests use activity.db.js.
+function createActivityRepository(activities) {
   checkContent(activities)
   return {
+    listPeriods() {
+      return periods
+    },
     list(period) {
       return activities.filter(activity => period === undefined || activity.periods.includes(period))
     },
     findById(id) {
-      return activities.find(activity => activity.id === id)
+      const activity = activities.find(activity => activity.id === id)
+      return activity && { quizType: 'sequence', prompt: 'Tap the pictures in order.', ...activity }
     },
   }
 }
 
-module.exports = { createActivityRepository, periods, isPeriod, isSlug }
+module.exports = { createActivityRepository, isPeriod, isSlug }

@@ -1,8 +1,8 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
-const { createActivityService } = require('../activity/service')
-const { createActivityRepository } = require('../activity/repository')
-const content = require('../activity/content.json')
+const { createActivityService } = require('./activity.service')
+const { createActivityRepository } = require('./activity.content')
+const content = require('./content.json')
 
 const brush = content.find(activity => activity.id === 'brush-teeth')
 
@@ -70,7 +70,7 @@ function attemptFor(activity) {
 }
 
 test('Check each position again on a retry', async () => {
-  const service = createActivityService()
+  const service = createActivityService(createActivityRepository(content))
   const received = []
   async function dummyPerformance(submission) {
     received.push(await service.validateAttempt(submission))
@@ -88,7 +88,7 @@ test('Check each position again on a retry', async () => {
 })
 
 test('Reject the wrong quiz, period or set of pictures', async () => {
-  const service = createActivityService()
+  const service = createActivityService(createActivityRepository(content))
   const attempt = attemptFor(brush)
   const ids = attempt.pictureIds
   const foreign = content.find(a => a.id === 'wash-hands').steps[0].id

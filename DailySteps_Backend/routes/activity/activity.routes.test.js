@@ -1,32 +1,99 @@
-const { before, after, test } = require('node:test')
+const { before, after, test, mock } = require('node:test')
 const assert = require('node:assert/strict')
 const { once } = require('node:events')
-const express = require('express')
-const { createActivityRouter } = require('../routes/activity')
-const { createActivityRepository } = require('../activity/repository')
-const { createActivityService } = require('../activity/service')
-const content = require('../activity/content.json')
+const { createHash } = require('node:crypto')
+const app = require('../../server')
+const db = require('../../config/db')
+const activityDb = require('./activity.db')
+const { createActivityRepository } = require('./activity.content')
+const { createActivityService } = require('./activity.service')
+const content = require('./content.json')
 
+const learnerToken = 'a'.repeat(64)
+const teacherToken = 'b'.repeat(64)
+const headers = { Authorization: 'Bearer ' + learnerToken }
+const hash = token => createHash('sha256').update(token).digest()
 let server
+let origin
 let baseUrl
 
-async function startServer(service) {
-  const app = express()
-  app.use('/api', createActivityRouter(service))
-  const listener = app.listen(0, '127.0.0.1')
-  await once(listener, 'listening')
-  return listener
+function useCatalogue(mocks, repository) {
+  for (const method of ['listPeriods', 'list', 'findById']) {
+    mocks.method(activityDb, method, repository[method])
+  }
 }
 
 before(async () => {
-  server = await startServer()
-  baseUrl = `http://127.0.0.1:${server.address().port}/api`
+  // Run the real router, service and role guard without a local database.
+  useCatalogue(mock, createActivityRepository(content))
+  mock.method(db, 'execute', async (sql, [tokenHash]) => {
+    assert.match(sql, /AUTH_SESSIONS/)
+    if (tokenHash.equals(hash(learnerToken))) return [[{ user_id: 'test-1', role: 'learner' }]]
+    if (tokenHash.equals(hash(teacherToken))) return [[{ user_id: 'test-2', role: 'teacher' }]]
+    return [[]]
+  })
+  server = app.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  origin = `http://127.0.0.1:${server.address().port}`
+  baseUrl = origin + '/activity'
 })
 
-after(() => server?.close())
+after(() => {
+  mock.restoreAll()
+  server?.close()
+})
+
+test('Public health check and JSON errors on the shared server', async () => {
+  const health = await fetch(origin + '/health')
+  assert.equal(health.status, 200)
+  assert.deepEqual(await health.json(), { status: 'ok' })
+  const missing = await fetch(origin + '/unregistered')
+  assert.equal(missing.status, 404)
+  assert.equal((await missing.json()).error.code, 'NOT_FOUND')
+  const invalid = await fetch(baseUrl + '/activities', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{',
+  })
+  assert.equal(invalid.status, 400)
+  assert.equal((await invalid.json()).error.code, 'INVALID_JSON')
+})
+
+test('All six endpoints require a learner session', async () => {
+  const item = '/activities/brush-teeth'
+  const paths = ['/periods', '/activities', item, item + '/objects', item + '/tutorial', item + '/quiz']
+  for (const path of paths) {
+    for (const [token, status, code] of [
+      ['', 401, 'UNAUTHORIZED'],
+      ['malformed', 401, 'UNAUTHORIZED'],
+      ['c'.repeat(64), 401, 'SESSION_EXPIRED'],
+      [teacherToken, 403, 'FORBIDDEN'],
+    ]) {
+      const res = await fetch(baseUrl + path, { headers: token ? { Authorization: 'Bearer ' + token } : {} })
+      assert.equal(res.status, status, path)
+      const { error } = await res.json()
+      assert.equal(error.code, code)
+      assert.match(error.message, /\S/)
+    }
+  }
+})
+
+test('Database failures return safe errors and do not fall back to sample content', async t => {
+  const unavailable = async () => { throw new Error('Private connection details') }
+  t.mock.method(activityDb, 'listPeriods', unavailable)
+  const response = await fetch(baseUrl + '/periods', { headers })
+  assert.equal(response.status, 500)
+  assert.deepEqual(await response.json(), {
+    error: { code: 'ACTIVITY_ERROR', message: 'Unable to load activity content.' },
+  })
+  t.mock.method(db, 'execute', unavailable)
+  const denied = await fetch(baseUrl + '/periods', { headers })
+  assert.equal(denied.status, 500)
+  assert.deepEqual(await denied.json(), {
+    error: { code: 'INTERNAL_ERROR', message: 'Unable to check access right now.' },
+  })
+})
 
 async function get(path, status = 200) {
-  const response = await fetch(baseUrl + path)
+  const response = await fetch(baseUrl + path, { headers })
   assert.equal(response.status, status, path)
   assert.match(response.headers.get('content-type'), /^application\/json/)
   const body = await response.json()
@@ -142,14 +209,9 @@ test('Show a fifth activity in two periods', async t => {
   }
   const repository = createActivityRepository([...content, extra])
   const service = createActivityService(repository)
-  const preview = await startServer(service)
-  t.after(() => preview.close())
-  const endpoint = `http://127.0.0.1:${preview.address().port}/api/activities`
-  async function read(suffix) {
-    const res = await fetch(endpoint + suffix)
-    assert.equal(res.status, 200)
-    return (await res.json()).data
-  }
+  await get('/activities/pack-bag', 404)
+  useCatalogue(t.mock, repository)
+  const read = suffix => get('/activities' + suffix)
   assert.equal((await read('')).length, content.length + 1)
   for (const period of extra.periods) {
     const activities = await read('?period=' + period)
@@ -164,5 +226,6 @@ test('Show a fifth activity in two periods', async t => {
     pictureIds: tutorial.steps.map(step => step.id),
   })
   assert.ok(result.correctByPosition.every(Boolean))
+  t.mock.restoreAll()
   await get('/activities/pack-bag', 404)
 })
