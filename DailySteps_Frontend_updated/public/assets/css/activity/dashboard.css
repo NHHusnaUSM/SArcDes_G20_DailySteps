@@ -1,0 +1,331 @@
+
+/* =========================================================
+   DAILYSTEPS — ACTIVITY DASHBOARD
+   ========================================================= */
+
+/* Main Dashboard Wrapper */
+
+.dailysteps-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: clamp(6px, 1.5vh, 16px) clamp(8px, 2vw, 16px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-grid {
+    max-width: 960px;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    row-gap: clamp(8px, 1.8vh, 16px);
+    overflow: hidden;
+}
+
+/* =========================================================
+   ROBOT SECTION
+   ========================================================= */
+
+.robot-row {
+    min-height: 0;
+    width: 100%;
+    gap: clamp(6px, 1.4vh, 14px);
+}
+
+/* Speech Bubble */
+
+.robot-message-box {
+    position: relative;
+    order: 1;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EB 100%);
+    border: 4px solid #FFFFFF;
+    border-radius: 999px;
+    padding: clamp(8px, 1.4vh, 13px) clamp(18px, 3vw, 32px);
+    max-width: 92%;
+    flex-shrink: 0;
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.9),
+        0 5px 0 #F0DDB0,
+        0 10px 22px rgba(130, 108, 66, 0.14);
+    animation: bubbleFloat 3s ease-in-out infinite;
+}
+
+.robot-message-box p {
+    color: var(--ds-text-dark);
+    font-size: clamp(0.85rem, 2vh, 1.15rem);
+    line-height: 1.25;
+}
+
+.robot-message-box::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0 10px;
+    border-style: solid;
+    border-color: #FFFFFF transparent transparent transparent;
+}
+
+@keyframes bubbleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Robot Animation */
+
+.robot-animation {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: clamp(120px, 30vh, 250px);
+    max-height: clamp(120px, 30vh, 250px);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.robot-animation:hover {
+    transform: scale(1.05);
+}
+
+.robot-animation:focus-visible {
+    outline: 3px solid #398B70;
+    outline-offset: 5px;
+    border-radius: 20px;
+}
+
+/* Robot Voice Buttons */
+
+.btn-kid,
+.btn-kid-outline {
+    font-size: clamp(0.7rem, 1.5vh, 0.9rem);
+    transition: transform 0.2s ease;
+}
+
+.btn-kid:hover,
+.btn-kid-outline:hover {
+    transform: translateY(-2px);
+}
+
+.robot-row > .d-flex {
+    order: 3;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   DAYPART CARDS GRID
+   ========================================================= */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4.2vh, 42px) clamp(10px, 1.8vh, 18px);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding-top: clamp(20px, 3.2vh, 36px);
+    padding-bottom: 10px;
+}
+
+@media (min-width: 992px) {
+    .cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1fr);
+        align-items: center;
+        padding-top: clamp(24px, 4vh, 42px);
+    }
+
+    .cards-grid .card-link {
+        max-height: 76%;
+    }
+}
+
+.card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* =========================================================
+   GLOSSY DAYPART CARDS
+   ========================================================= */
+
+.time-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: clamp(24px, 3.6vh, 36px);
+    border: 4px solid #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding:
+        clamp(6px, 1.2vh, 14px)
+        clamp(6px, 1vw, 12px)
+        clamp(12px, 2.2vh, 22px);
+    gap: clamp(2px, 0.8vh, 8px);
+    cursor: pointer;
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease;
+    overflow: visible;
+}
+
+.time-card::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 16%;
+    right: 16%;
+    height: 22%;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(255, 255, 255, 0)
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.time-card:hover {
+    transform: translateY(-6px) scale(1.025);
+}
+
+.time-card:active {
+    transform: translateY(2px) scale(0.97);
+}
+
+/* Morning */
+
+.card-morning {
+    background: linear-gradient(180deg, #FFFDF4 0%, #FFEAB3 100%);
+    box-shadow:
+        inset 0 6px 10px rgba(255,255,255,0.9),
+        0 7px 0 #E5BC5E,
+        0 12px 22px rgba(168, 125, 36, 0.16);
+}
+
+/* Afternoon */
+
+.card-afternoon {
+    background: linear-gradient(180deg, #F7FCFF 0%, #D2EEFF 100%);
+    box-shadow:
+        inset 0 6px 10px rgba(255,255,255,0.9),
+        0 7px 0 #8FC4E8,
+        0 12px 22px rgba(70, 140, 190, 0.16);
+}
+
+/* Evening */
+
+.card-evening {
+    background: linear-gradient(180deg, #FFF9F5 0%, #FFE0CE 100%);
+    box-shadow:
+        inset 0 6px 10px rgba(255,255,255,0.9),
+        0 7px 0 #E5A783,
+        0 12px 22px rgba(185, 110, 75, 0.16);
+}
+
+/* Night */
+
+.card-night {
+    background: linear-gradient(180deg, #FBF9FF 0%, #E4DCFA 100%);
+    box-shadow:
+        inset 0 6px 10px rgba(255,255,255,0.9),
+        0 7px 0 #B3A2E0,
+        0 12px 22px rgba(115, 95, 175, 0.16);
+}
+
+/* =========================================================
+   DAYPART LOTTIE ANIMATIONS
+   ========================================================= */
+
+.time-animation {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: clamp(72px, min(14vh, 22vw), 135px);
+    height: clamp(72px, min(14vh, 22vw), 135px);
+    margin-top: clamp(-42px, -6vh, -24px);
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.12));
+    pointer-events: none;
+}
+
+.time-title {
+    position: relative;
+    z-index: 2;
+    color: var(--ds-text-dark);
+    font-size: clamp(0.88rem, min(2.1vh, 3.8vw), 1.25rem);
+    line-height: 1.15;
+}
+
+.time-desc {
+    color: var(--ds-text-muted);
+    font-size: clamp(0.62rem, min(1.25vh, 2.5vw), 0.85rem);
+    line-height: 1.15;
+}
+
+/* =========================================================
+   ACCESSIBILITY & SMALL SCREENS
+   ========================================================= */
+
+.card-link:focus-visible {
+    outline: 3px solid #398B70;
+    outline-offset: 5px;
+    border-radius: 30px;
+}
+
+@media (max-height: 600px) {
+    .dashboard-grid {
+        row-gap: 4px;
+    }
+
+    .robot-row {
+        gap: 4px;
+    }
+
+    .robot-animation {
+        max-width: clamp(90px, 22vh, 150px);
+        max-height: clamp(90px, 22vh, 150px);
+    }
+
+    .cards-grid {
+        gap: 20px 10px;
+        padding-top: 18px;
+    }
+
+    .time-animation {
+        width: clamp(60px, 11vh, 90px);
+        height: clamp(60px, 11vh, 90px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .robot-message-box {
+        animation: none;
+    }
+
+    .robot-animation,
+    .time-card,
+    .btn-kid,
+    .btn-kid-outline {
+        transition: none;
+    }
+}
