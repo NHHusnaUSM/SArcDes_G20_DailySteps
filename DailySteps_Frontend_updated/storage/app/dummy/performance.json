@@ -1,0 +1,455 @@
+{
+    "performances": [
+        {
+            "learner_id": 2,
+            "completed_activities": 8,
+            "total_activities": 10,
+            "assessment_attempts": 3,
+            "average_score": 85,
+            "routines": {
+                "morning": {
+                    "completed": 3,
+                    "total": 3
+                },
+                "afternoon": {
+                    "completed": 2,
+                    "total": 3
+                },
+                "evening": {
+                    "completed": 2,
+                    "total": 2
+                },
+                "night": {
+                    "completed": 1,
+                    "total": 2
+                }
+            },
+            "assessment_history": [
+                {
+                    "id": 1,
+                    "routine_id": 1,
+                    "routine_name": "Brush Your Teeth",
+                    "object_id": 101,
+                    "object_name": "Toothbrush",
+                    "date": "2026-12-20",
+                    "score": 90,
+                    "status": "completed"
+                },
+                {
+                    "id": 2,
+                    "routine_id": 2,
+                    "routine_name": "Wash Your Face",
+                    "object_id": 104,
+                    "object_name": "Face Towel",
+                    "date": "2026-12-21",
+                    "score": 80,
+                    "status": "completed"
+                }
+            ],
+            "activity_history": [
+                {
+                    "routine_id": 1,
+                    "routine_name": "Brush Your Teeth",
+                    "period": "morning",
+                    "status": "completed",
+                    "date": "2026-12-20"
+                },
+                {
+                    "routine_id": 2,
+                    "routine_name": "Wash Your Face",
+                    "period": "morning",
+                    "status": "completed",
+                    "date": "2026-12-21"
+                }
+            ]
+        },
+        {
+            "learner_id": 3,
+            "completed_activities": 5,
+            "total_activities": 10,
+            "assessment_attempts": 4,
+            "average_score": 60,
+            "routines": {
+                "morning": {
+                    "completed": 2,
+                    "total": 3
+                },
+                "afternoon": {
+                    "completed": 1,
+                    "total": 3
+                },
+                "evening": {
+                    "completed": 1,
+                    "total": 2
+                },
+                "night": {
+                    "completed": 1,
+                    "total": 2
+                }
+            },
+            "assessment_history": [
+                {
+                    "id": 1,
+                    "routine_id": 1,
+                    "routine_name": "Brush Your Teeth",
+                    "object_id": 101,
+                    "object_name": "Toothbrush",
+                    "date": "2026-12-20",
+                    "score": 70,
+                    "status": "completed"
+                },
+                {
+                    "id": 2,
+                    "routine_id": 3,
+                    "routine_name": "Breakfast",
+                    "object_id": 301,
+                    "object_name": "Plate",
+                    "period": "morning",
+                    "date": "2026-12-31",
+                    "score": 67,
+                    "correct_answers": 2,
+                    "total_questions": 3,
+                    "first_try_correct": 2,
+                    "total_taps": 4,
+                    "wrong_taps": 1,
+                    "duration_seconds": 8,
+                    "step_mistakes": {
+                        "2": 1
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 3,
+                    "routine_id": 3,
+                    "routine_name": "Breakfast",
+                    "object_id": 301,
+                    "object_name": "Plate",
+                    "period": "morning",
+                    "date": "2026-12-31",
+                    "score": 33,
+                    "correct_answers": 1,
+                    "total_questions": 3,
+                    "first_try_correct": 1,
+                    "total_taps": 5,
+                    "wrong_taps": 2,
+                    "duration_seconds": 35,
+                    "step_mistakes": {
+                        "1": 1,
+                        "2": 1
+                    },
+                    "status": "completed"
+                }
+            ],
+            "activity_history": [
+                {
+                    "routine_id": 1,
+                    "routine_name": "Brush Your Teeth",
+                    "period": "morning",
+                    "status": "completed",
+                    "date": "2026-12-20"
+                }
+            ]
+        },
+        {
+            "learner_id": 5,
+            "completed_activities": 7,
+            "total_activities": 10,
+            "assessment_attempts": 3,
+            "average_score": 64,
+            "routines": {
+                "morning": {
+                    "completed": 3,
+                    "total": 3
+                },
+                "afternoon": {
+                    "completed": 2,
+                    "total": 3
+                },
+                "evening": {
+                    "completed": 1,
+                    "total": 2
+                },
+                "night": {
+                    "completed": 1,
+                    "total": 2
+                }
+            },
+            "assessment_history": [
+                {
+                    "id": 1,
+                    "routine_id": 4,
+                    "routine_name": "Wash Your Hands",
+                    "object_id": 105,
+                    "object_name": "Soap",
+                    "date": "2026-12-22",
+                    "score": 80,
+                    "status": "completed"
+                },
+                {
+                    "id": 2,
+                    "routine_id": 8,
+                    "routine_name": "Brush Your Teeth",
+                    "object_id": 801,
+                    "object_name": "Toothbrush",
+                    "period": "night",
+                    "date": "2026-12-31",
+                    "score": 33,
+                    "correct_answers": 1,
+                    "total_questions": 3,
+                    "first_try_correct": 1,
+                    "total_taps": 6,
+                    "wrong_taps": 3,
+                    "duration_seconds": 56,
+                    "step_mistakes": {
+                        "1": 2,
+                        "2": 1
+                    },
+                    "status": "completed"
+                }
+            ],
+            "activity_history": [
+                {
+                    "routine_id": 4,
+                    "routine_name": "Wash Your Hands",
+                    "period": "afternoon",
+                    "status": "completed",
+                    "date": "2026-12-22"
+                }
+            ]
+        },
+        {
+            "learner_id": 8,
+            "completed_activities": 0,
+            "total_activities": 0,
+            "assessment_attempts": 4,
+            "average_score": 67,
+            "routines": {
+                "morning": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "afternoon": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "evening": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "night": {
+                    "completed": 0,
+                    "total": 0
+                }
+            },
+            "assessment_history": [
+                {
+                    "id": 1,
+                    "routine_id": 5,
+                    "routine_name": "Eat Lunch",
+                    "object_id": 501,
+                    "object_name": "Plate",
+                    "period": "afternoon",
+                    "date": "2026-12-30",
+                    "score": 67,
+                    "correct_answers": 2,
+                    "total_questions": 3,
+                    "first_try_correct": 2,
+                    "total_taps": 6,
+                    "wrong_taps": 3,
+                    "duration_seconds": 38,
+                    "step_mistakes": {
+                        "1": 3
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 2,
+                    "routine_id": 6,
+                    "routine_name": "Take a Bath",
+                    "object_id": 601,
+                    "object_name": "Soap",
+                    "period": "evening",
+                    "date": "2026-12-30",
+                    "score": 33,
+                    "correct_answers": 1,
+                    "total_questions": 3,
+                    "first_try_correct": 1,
+                    "total_taps": 5,
+                    "wrong_taps": 2,
+                    "duration_seconds": 7,
+                    "step_mistakes": {
+                        "1": 1,
+                        "2": 1
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 3,
+                    "routine_id": 6,
+                    "routine_name": "Take a Bath",
+                    "object_id": 601,
+                    "object_name": "Soap",
+                    "period": "evening",
+                    "date": "2026-12-30",
+                    "score": 67,
+                    "correct_answers": 2,
+                    "total_questions": 3,
+                    "first_try_correct": 2,
+                    "total_taps": 5,
+                    "wrong_taps": 2,
+                    "duration_seconds": 5,
+                    "step_mistakes": {
+                        "1": 2
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 4,
+                    "routine_id": 6,
+                    "routine_name": "Take a Bath",
+                    "object_id": 601,
+                    "object_name": "Soap",
+                    "period": "evening",
+                    "date": "2026-12-30",
+                    "score": 100,
+                    "correct_answers": 3,
+                    "total_questions": 3,
+                    "first_try_correct": 3,
+                    "total_taps": 3,
+                    "wrong_taps": 0,
+                    "duration_seconds": 3,
+                    "step_mistakes": [],
+                    "status": "completed"
+                }
+            ],
+            "activity_history": []
+        },
+        {
+            "learner_id": 6,
+            "completed_activities": 0,
+            "total_activities": 0,
+            "assessment_attempts": 5,
+            "average_score": 70,
+            "routines": {
+                "morning": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "afternoon": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "evening": {
+                    "completed": 0,
+                    "total": 0
+                },
+                "night": {
+                    "completed": 0,
+                    "total": 0
+                }
+            },
+            "assessment_history": [
+                {
+                    "id": 1,
+                    "routine_id": 4,
+                    "routine_name": "Wash Your Hands",
+                    "object_id": 401,
+                    "object_name": "Hand Soap",
+                    "period": "afternoon",
+                    "date": "2026-12-31",
+                    "score": 75,
+                    "correct_answers": 3,
+                    "total_questions": 4,
+                    "first_try_correct": 3,
+                    "total_taps": 6,
+                    "wrong_taps": 2,
+                    "duration_seconds": 17,
+                    "step_mistakes": {
+                        "3": 2
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 2,
+                    "routine_id": 4,
+                    "routine_name": "Wash Your Hands",
+                    "object_id": 401,
+                    "object_name": "Hand Soap",
+                    "period": "afternoon",
+                    "date": "2026-12-31",
+                    "score": 75,
+                    "correct_answers": 3,
+                    "total_questions": 4,
+                    "first_try_correct": 3,
+                    "total_taps": 5,
+                    "wrong_taps": 1,
+                    "duration_seconds": 10,
+                    "step_mistakes": {
+                        "3": 1
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 3,
+                    "routine_id": 9,
+                    "routine_name": "Get Ready for Bed",
+                    "object_id": 901,
+                    "object_name": "Pyjamas",
+                    "period": "night",
+                    "date": "2026-12-31",
+                    "score": 33,
+                    "correct_answers": 1,
+                    "total_questions": 3,
+                    "first_try_correct": 1,
+                    "total_taps": 6,
+                    "wrong_taps": 3,
+                    "duration_seconds": 17,
+                    "step_mistakes": {
+                        "1": 1,
+                        "2": 2
+                    },
+                    "status": "completed"
+                },
+                {
+                    "id": 4,
+                    "routine_id": 9,
+                    "routine_name": "Get Ready for Bed",
+                    "object_id": 901,
+                    "object_name": "Pyjamas",
+                    "period": "night",
+                    "date": "2026-12-31",
+                    "score": 100,
+                    "correct_answers": 3,
+                    "total_questions": 3,
+                    "first_try_correct": 3,
+                    "total_taps": 3,
+                    "wrong_taps": 0,
+                    "duration_seconds": 5,
+                    "step_mistakes": [],
+                    "status": "completed"
+                },
+                {
+                    "id": 5,
+                    "routine_id": 9,
+                    "routine_name": "Get Ready for Bed",
+                    "object_id": 901,
+                    "object_name": "Pyjamas",
+                    "period": "night",
+                    "date": "2026-12-31",
+                    "score": 67,
+                    "correct_answers": 2,
+                    "total_questions": 3,
+                    "first_try_correct": 2,
+                    "total_taps": 4,
+                    "wrong_taps": 1,
+                    "duration_seconds": 3,
+                    "step_mistakes": {
+                        "1": 1
+                    },
+                    "status": "completed"
+                }
+            ],
+            "activity_history": []
+        }
+    ]
+}

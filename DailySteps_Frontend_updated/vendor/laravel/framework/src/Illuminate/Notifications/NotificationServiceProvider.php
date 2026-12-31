@@ -1,0 +1,50 @@
+<?php
+
+namespace Illuminate\Notifications;
+
+use Illuminate\Contracts\Notifications\Dispatcher as DispatcherContract;
+use Illuminate\Contracts\Notifications\Factory as FactoryContract;
+use Illuminate\Support\ServiceProvider;
+
+class NotificationServiceProvider extends ServiceProvider
+{
+    /**
+     * Boot the application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        $this->loadViewsFrom(__DIR__.'/resources/views', 'notifications');
+    }
+
+    /**
+     * Bootstrap any console services.
+     *
+     * @return void
+     */
+    public function bootConsole()
+    {
+        $this->publishes([
+            __DIR__.'/resources/views' => $this->app->resourcePath('views/vendor/notifications'),
+        ], 'laravel-notifications');
+    }
+
+    /**
+     * Register the service provider.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        $this->app->singleton(ChannelManager::class, fn ($app): ChannelManager => new ChannelManager($app));
+
+        $this->app->alias(
+            ChannelManager::class, DispatcherContract::class
+        );
+
+        $this->app->alias(
+            ChannelManager::class, FactoryContract::class
+        );
+    }
+}

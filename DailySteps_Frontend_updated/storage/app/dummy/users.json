@@ -1,0 +1,79 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Teacher A",
+            "email": "teacher@example.com",
+            "password": "hashed_password",
+            "role": "teacher",
+            "created_at": "2026-12-31"
+        },
+        {
+            "id": 2,
+            "name": "Adam",
+            "email": "adam@example.com",
+            "password": "hashed_password",
+            "role": "learner",
+            "assigned_teacher_id": 6,
+            "created_at": "2026-12-31"
+        },
+        {
+            "id": 3,
+            "name": "Aisyah",
+            "email": "aisyah@example.com",
+            "password": "hashed_password",
+            "role": "learner",
+            "assigned_teacher_id": 6,
+            "created_at": "2026-12-31"
+        },
+        {
+            "id": 4,
+            "name": "Teacher B",
+            "email": "teacherb@example.com",
+            "password": "hashed_password",
+            "role": "teacher",
+            "created_at": "2026-12-31"
+        },
+        {
+            "id": 5,
+            "name": "Daniel",
+            "email": "daniel@example.com",
+            "password": "hashed_password",
+            "role": "learner",
+            "assigned_teacher_id": 4,
+            "created_at": "2026-12-31"
+        },
+        {
+            "id": 6,
+            "name": "husna test",
+            "email": "nhusna1424@gmail.com",
+            "password": "$2y$12$buXYvkOA4tmamWQaDzXhPOWCBukPj/hosed.I2JDCoJaUOVcDujYm",
+            "role": "learner",
+            "created_at": "2026-12-30",
+            "assigned_teacher_id": 1,
+            "disability_types": [
+                "Hearing Impairment"
+            ]
+        },
+        {
+            "id": 7,
+            "name": "Teacher Husna",
+            "email": "teacher.husna@gmail.com",
+            "password": "$2y$12$rMeBkdh/CwejFL8p0uxn1ODydpPnIwZYtvPcoVPMLp33mNfnLX3VW",
+            "role": "teacher",
+            "created_at": "2026-12-30"
+        },
+        {
+            "id": 8,
+            "name": "test 2",
+            "email": "test2@gmail.com",
+            "password": "$2y$12$PVz0yf28UvtaU6ppruXYd.5GJpfdMznN6R2gCwP4BvH6WUg0/pAwy",
+            "role": "learner",
+            "created_at": "2026-12-30",
+            "assigned_teacher_id": 7,
+            "disability_types": [
+                "Visual Impairment"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,879 @@
+{
+    "morning": [
+        {
+            "id": 1,
+            "name": "Brush Your Teeth",
+            "description": "Learn how to brush your teeth.",
+            "icon": "🪥",
+            "animation": "morning/brushing.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/1.mp3",
+            "objects": [
+                {
+                    "id": 101,
+                    "name": "Toothbrush",
+                    "image": "toothbrush.png",
+                    "animation": "morning/toothbrush.json",
+                    "audio": "assets/audio/routines/morning/1-brush-your-teeth/objects/101.mp3",
+                    "description": "Used to clean your teeth.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Put the toothpaste on the toothbrush.",
+                            "image": "step1-toothpaste.png",
+                            "animation": "morning/brushing_step1.json",
+                            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Brush your teeth.",
+                            "image": "step2-brushing.png",
+                            "animation": "morning/brushing_step2.json",
+                            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Your teeth are clean!",
+                            "image": "step3-teeth-clean.png",
+                            "animation": "morning/done_brushing_v2.json",
+                            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Take a Bath",
+            "description": "Learn how to clean your body.",
+            "icon": "🚿",
+            "animation": "morning/shower.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/2.mp3",
+            "objects": [
+                {
+                    "id": 201,
+                    "name": "Soap",
+                    "image": "soap.png",
+                    "animation": "morning/soap.json",
+                    "audio": "assets/audio/routines/morning/2-take-a-bath/objects/201.mp3",
+                    "description": "Used to clean your body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Wet your body with water.",
+                            "image": "step1-wet-body.png",
+                            "animation": "morning/step1-wet-body.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Rub soap gently onto your body.",
+                            "image": "step2-use-soap.png",
+                            "animation": "morning/step2-use-soap.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Rinse your body with clean water.",
+                            "image": "step3-rinse-body.png",
+                            "animation": "morning/step3-rinse-body.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 202,
+                    "name": "Shampoo",
+                    "image": "shampoo.png",
+                    "animation": "morning/shampoo.json",
+                    "audio": "assets/audio/routines/morning/2-take-a-bath/objects/202.mp3",
+                    "description": "Used to wash your hair.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Wet your hair with water.",
+                            "image": "step1-wet-hair.png",
+                            "animation": "morning/step1-wet-hair.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put a small amount of shampoo on your hand.",
+                            "image": "step2-shampoo-hand.png",
+                            "animation": "morning/step2-shampoo-hand.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Gently massage the shampoo into your hair.",
+                            "image": "step3-wash-hair.png",
+                            "animation": "morning/step3-wash-hair.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step3.mp3"
+                        },
+                        {
+                            "step": 4,
+                            "instruction": "Rinse your hair thoroughly with water.",
+                            "image": "step4-rinse-hair.png",
+                            "animation": "morning/step4-rinse-hair.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step4.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 203,
+                    "name": "Towel",
+                    "image": "towel.png",
+                    "animation": "morning/towel.json",
+                    "audio": "assets/audio/routines/morning/2-take-a-bath/objects/203.mp3",
+                    "description": "Used to dry your body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Take a clean towel.",
+                            "image": "step1-take-towel.png",
+                            "animation": "morning/step1-take-towel.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Wrap the towel around your body.",
+                            "image": "step2-wrap-towel.png",
+                            "animation": "morning/step2-wrap-towel.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Gently dry your body.",
+                            "image": "step3-dry-body.png",
+                            "animation": "morning/step3-dry-body.json",
+                            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Breakfast",
+            "description": "Learn your morning breakfast routine.",
+            "icon": "🍳",
+            "animation": "morning/breakfast.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/3.mp3",
+            "objects": [
+                {
+                    "id": 301,
+                    "name": "Plate",
+                    "image": "plate.png",
+                    "animation": "morning/plate.json",
+                    "audio": "assets/audio/routines/morning/3-breakfast/objects/301.mp3",
+                    "description": "Used to hold your breakfast food.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Place the plate on the table.",
+                            "image": "step1-place-plate.png",
+                            "animation": "morning/step1-place-plate.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put your breakfast on the plate.",
+                            "image": "step2-food-on-plate.png",
+                            "animation": "morning/step2-food-on-plate.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Sit down and enjoy your breakfast.",
+                            "image": "step3-eat-breakfast.png",
+                            "animation": "morning/step3-eat-breakfast.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 302,
+                    "name": "Spoon",
+                    "image": "spoon.png",
+                    "animation": "morning/spoon.json",
+                    "audio": "assets/audio/routines/morning/3-breakfast/objects/302.mp3",
+                    "description": "Used to scoop and eat your food.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold the spoon properly.",
+                            "image": "step1-hold-spoon.png",
+                            "animation": "morning/step1-hold-spoon.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Scoop a small amount of food.",
+                            "image": "step2-scoop-food.png",
+                            "animation": "morning/step2-scoop-food.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Bring the spoon gently to your mouth.",
+                            "image": "step3-eat-with-spoon.png",
+                            "animation": "morning/step3-eat-with-spoon.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 303,
+                    "name": "Cup",
+                    "image": "cup.png",
+                    "animation": "morning/cup.json",
+                    "audio": "assets/audio/routines/morning/3-breakfast/objects/303.mp3",
+                    "description": "Used to drink water or milk.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold the cup with both hands.",
+                            "image": "step1-hold-cup.png",
+                            "animation": "morning/step1-hold-cup.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Take a small sip of your drink.",
+                            "image": "step2-sip-drink.png",
+                            "animation": "morning/step2-sip-drink.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Place the cup gently back on the table.",
+                            "image": "step3-place-cup.png",
+                            "animation": "morning/step3-place-cup.json",
+                            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "afternoon": [
+        {
+            "id": 4,
+            "name": "Wash Your Hands",
+            "description": "Learn how to wash your hands.",
+            "icon": "🧴",
+            "animation": "afternoon/wash-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/4.mp3",
+            "objects": [
+                {
+                    "id": 401,
+                    "name": "Hand Soap",
+                    "image": "hand-soap.png",
+                    "animation": "afternoon/hand-soap.json",
+                    "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/401.mp3",
+                    "description": "Used to clean your hands.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Wet your hands with clean water.",
+                            "image": "step1-wet-hands.png",
+                            "animation": "afternoon/step1-wet-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put soap on your hands.",
+                            "image": "step2-apply-soap.png",
+                            "animation": "afternoon/step2-apply-soap.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Rub your palms, fingers and the backs of your hands.",
+                            "image": "step3-rub-hands.png",
+                            "animation": "afternoon/step3-rub-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step3.mp3"
+                        },
+                        {
+                            "step": 4,
+                            "instruction": "Rinse your hands with clean water.",
+                            "image": "step4-rinse-hands.png",
+                            "animation": "afternoon/step4-rinse-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step4.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 402,
+                    "name": "Water",
+                    "image": "water.png",
+                    "animation": "afternoon/water.json",
+                    "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/402.mp3",
+                    "description": "Used to wash away dirt and soap.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Turn on the tap.",
+                            "image": "step1-turn-on-tap.png",
+                            "animation": "afternoon/step1-turn-on-tap.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Wet your hands with clean water.",
+                            "image": "step2-wet-hands.png",
+                            "animation": "afternoon/step2-wet-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Rinse all the soap from your hands.",
+                            "image": "step3-rinse-hands.png",
+                            "animation": "afternoon/step3-rinse-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step3.mp3"
+                        },
+                        {
+                            "step": 4,
+                            "instruction": "Turn off the tap.",
+                            "image": "step4-turn-off-tap.png",
+                            "animation": "afternoon/step4-turn-off-tap.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step4.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 403,
+                    "name": "Hand Towel",
+                    "image": "hand-towel.png",
+                    "animation": "afternoon/hand-towel.json",
+                    "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/403.mp3",
+                    "description": "Used to dry your hands.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Take a clean hand towel.",
+                            "image": "step1-take-towel.png",
+                            "animation": "afternoon/step1-take-towel.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Gently dry both hands with the towel.",
+                            "image": "step2-dry-hands.png",
+                            "animation": "afternoon/step2-dry-hands.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Hang the towel to dry.",
+                            "image": "step3-hang-towel.png",
+                            "animation": "afternoon/step3-hang-towel.json",
+                            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "name": "Eat Lunch",
+            "description": "Learn your lunchtime routine.",
+            "icon": "🍽️",
+            "animation": "afternoon/eat-lunch.lottie",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/5.mp3",
+            "objects": [
+                {
+                    "id": 501,
+                    "name": "Plate",
+                    "image": "plate.png",
+                    "animation": "afternoon/plate.json",
+                    "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/501.mp3",
+                    "description": "Used to hold food.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Place the plate on the table.",
+                            "image": "step1-place-plate.png",
+                            "animation": "afternoon/step1-place-plate.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put your food on the plate.",
+                            "image": "step2-food-on-plate.png",
+                            "animation": "afternoon/step2-food-on-plate.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Keep your plate on the table while eating.",
+                            "image": "step3-eating-plate.png",
+                            "animation": "afternoon/step3-eating-plate.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 502,
+                    "name": "Spoon",
+                    "image": "spoon.png",
+                    "animation": "afternoon/spoon.json",
+                    "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/502.mp3",
+                    "description": "Used to scoop and eat food.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold the spoon properly.",
+                            "image": "step1-hold-spoon.png",
+                            "animation": "afternoon/step1-hold-spoon.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Scoop a small amount of food.",
+                            "image": "step2-scoop-food.png",
+                            "animation": "afternoon/step2-scoop-food.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Bring the spoon gently to your mouth.",
+                            "image": "step3-eat-with-spoon.png",
+                            "animation": "afternoon/step3-eat-with-spoon.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 503,
+                    "name": "Fork",
+                    "image": "fork.png",
+                    "animation": "afternoon/fork.json",
+                    "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/503.mp3",
+                    "description": "Used to pick up food.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold the fork properly.",
+                            "image": "step1-hold-fork.png",
+                            "animation": "afternoon/step1-hold-fork.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Use the fork to pick up a small piece of food.",
+                            "image": "step2-pick-up-food.png",
+                            "animation": "afternoon/step2-pick-up-food.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Bring the fork gently to your mouth.",
+                            "image": "step3-eat-with-fork.png",
+                            "animation": "afternoon/step3-eat-with-fork.json",
+                            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "evening": [
+        {
+            "id": 6,
+            "name": "Take a Bath",
+            "description": "Freshen up after your day.",
+            "icon": "🚿",
+            "animation": "evening/shower.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/6.mp3",
+            "objects": [
+                {
+                    "id": 601,
+                    "name": "Soap",
+                    "image": "soap.png",
+                    "animation": "evening/soap.json",
+                    "audio": "assets/audio/routines/evening/6-take-a-bath/objects/601.mp3",
+                    "description": "Used to clean your body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Wet your body with water.",
+                            "image": "step1-wet-body.png",
+                            "animation": "evening/step1-wet-body.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Rub soap gently onto your body.",
+                            "image": "step2-use-soap.png",
+                            "animation": "evening/step2-use-soap.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Rinse your body with clean water.",
+                            "image": "step3-rinse-body.png",
+                            "animation": "evening/step3-rinse-body.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 602,
+                    "name": "Shampoo",
+                    "image": "shampoo.png",
+                    "animation": "evening/shampoo.json",
+                    "audio": "assets/audio/routines/evening/6-take-a-bath/objects/602.mp3",
+                    "description": "Used to wash your hair.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Wet your hair with water.",
+                            "image": "step1-wet-hair.png",
+                            "animation": "evening/step1-wet-hair.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Apply a small amount of shampoo.",
+                            "image": "step2-shampoo-hand.png",
+                            "animation": "evening/step2-shampoo-hand.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Massage your hair gently.",
+                            "image": "step3-wash-hair.png",
+                            "animation": "evening/step3-wash-hair.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step3.mp3"
+                        },
+                        {
+                            "step": 4,
+                            "instruction": "Rinse your hair thoroughly.",
+                            "image": "step4-rinse-hair.png",
+                            "animation": "evening/step4-rinse-hair.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step4.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 603,
+                    "name": "Towel",
+                    "image": "towel.png",
+                    "animation": "evening/towel.json",
+                    "audio": "assets/audio/routines/evening/6-take-a-bath/objects/603.mp3",
+                    "description": "Used to dry your body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Take a clean towel.",
+                            "image": "step1-take-towel.png",
+                            "animation": "evening/step1-take-towel.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Wrap the towel around your body.",
+                            "image": "step2-wrap-towel.png",
+                            "animation": "evening/step2-wrap-towel.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Gently dry your body.",
+                            "image": "step3-dry-body.png",
+                            "animation": "evening/step3-dry-body.json",
+                            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "name": "Change Clothes",
+            "description": "Put on comfortable clothes.",
+            "icon": "👕",
+            "animation": "evening/change-clothes.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/7.mp3",
+            "objects": [
+                {
+                    "id": 701,
+                    "name": "Shirt",
+                    "image": "shirt.png",
+                    "animation": "evening/shirt.json",
+                    "audio": "assets/audio/routines/evening/7-change-clothes/objects/701.mp3",
+                    "description": "Worn to cover your upper body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold your shirt.",
+                            "image": "step1-hold-shirt.png",
+                            "animation": "evening/step1-hold-shirt.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put your head through the neck opening.",
+                            "image": "step2-head-through-shirt.png",
+                            "animation": "evening/step2-head-through-shirt.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Put your arms through the sleeves.",
+                            "image": "step3-arms-through-sleeves.png",
+                            "animation": "evening/step3-arms-through-sleeves.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step3.mp3"
+                        },
+                        {
+                            "step": 4,
+                            "instruction": "Pull your shirt down comfortably.",
+                            "image": "step4-adjust-shirt.png",
+                            "animation": "evening/step4-adjust-shirt.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step4.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 702,
+                    "name": "Pants",
+                    "image": "pants.png",
+                    "animation": "evening/pants.json",
+                    "audio": "assets/audio/routines/evening/7-change-clothes/objects/702.mp3",
+                    "description": "Worn to cover your lower body.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold your pants by the waistband.",
+                            "image": "step1-hold-pants.png",
+                            "animation": "evening/step1-hold-pants.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put one leg into each leg opening.",
+                            "image": "step2-legs-in-pants.png",
+                            "animation": "evening/step2-legs-in-pants.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Pull your pants up to your waist.",
+                            "image": "step3-pull-up-pants.png",
+                            "animation": "evening/step3-pull-up-pants.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 703,
+                    "name": "Hanger",
+                    "image": "hanger.png",
+                    "animation": "evening/hanger.json",
+                    "audio": "assets/audio/routines/evening/7-change-clothes/objects/703.mp3",
+                    "description": "Used to hang clothes neatly.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Hold the hanger.",
+                            "image": "step1-hold-hanger.png",
+                            "animation": "evening/step1-hold-hanger.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Place your shirt on the hanger.",
+                            "image": "step2-shirt-on-hanger.png",
+                            "animation": "evening/step2-shirt-on-hanger.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Hang the clothes in the wardrobe.",
+                            "image": "step3-hang-clothes.png",
+                            "animation": "evening/step3-hang-clothes.json",
+                            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "night": [
+        {
+            "id": 8,
+            "name": "Brush Your Teeth",
+            "description": "Brush your teeth before bed.",
+            "icon": "🪥",
+            "animation": "night/brushing.lottie",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/8.mp3",
+            "objects": [
+                {
+                    "id": 801,
+                    "name": "Toothbrush",
+                    "image": "toothbrush.png",
+                    "animation": "night/toothbrush.json",
+                    "audio": "assets/audio/routines/night/8-brush-your-teeth/objects/801.mp3",
+                    "description": "Used to clean your teeth before sleeping.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Put the toothpaste on the toothbrush.",
+                            "image": "step1-toothpaste.png",
+                            "animation": "night/brushing_step1.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Brush your teeth.",
+                            "image": "step2-brushing.png",
+                            "animation": "night/brushing_step2.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Your teeth are clean!",
+                            "image": "step3-teeth-clean.png",
+                            "animation": "night/done_brushing_v2.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 802,
+                    "name": "Toothpaste",
+                    "image": "toothpaste.png",
+                    "animation": "night/toothpaste.json",
+                    "audio": "assets/audio/routines/night/8-brush-your-teeth/objects/802.mp3",
+                    "description": "Used with a toothbrush to clean your teeth.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Open the toothpaste cap.",
+                            "image": "step1-open-cap.png",
+                            "animation": "night/step1-open-cap.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Squeeze a small amount onto your toothbrush.",
+                            "image": "step2-squeeze-toothpaste.png",
+                            "animation": "night/step2-squeeze-toothpaste.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Close the toothpaste cap.",
+                            "image": "step3-close-cap.png",
+                            "animation": "night/step3-close-cap.json",
+                            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "name": "Get Ready for Bed",
+            "description": "Prepare yourself for bedtime.",
+            "icon": "🛏️",
+            "animation": "night/bedtime.lottie",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/9.mp3",
+            "objects": [
+                {
+                    "id": 901,
+                    "name": "Pyjamas",
+                    "image": "pyjamas.png",
+                    "animation": "night/pyjamas.json",
+                    "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/901.mp3",
+                    "description": "Comfortable clothes worn for sleeping.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Choose your clean pyjamas.",
+                            "image": "step1-choose-pyjamas.png",
+                            "animation": "night/step1-choose-pyjamas.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Put on your pyjama top.",
+                            "image": "step2-pyjama-top.png",
+                            "animation": "night/step2-pyjama-top.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Put on your pyjama bottoms.",
+                            "image": "step3-pyjama-bottom.png",
+                            "animation": "night/step3-pyjama-bottom.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 902,
+                    "name": "Pillow",
+                    "image": "pillow.png",
+                    "animation": "night/pillow.json",
+                    "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/902.mp3",
+                    "description": "Used to support your head while sleeping.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Place the pillow at the top of your bed.",
+                            "image": "step1-place-pillow.png",
+                            "animation": "night/step1-place-pillow.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Adjust the pillow comfortably.",
+                            "image": "step2-adjust-pillow.png",
+                            "animation": "night/step2-adjust-pillow.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Rest your head on the pillow.",
+                            "image": "step3-rest-head.png",
+                            "animation": "night/step3-rest-head.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step3.mp3"
+                        }
+                    ]
+                },
+                {
+                    "id": 903,
+                    "name": "Blanket",
+                    "image": "blanket.png",
+                    "animation": "night/blanket.json",
+                    "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/903.mp3",
+                    "description": "Used to keep your body warm while sleeping.",
+                    "steps": [
+                        {
+                            "step": 1,
+                            "instruction": "Take your blanket.",
+                            "image": "step1-take-blanket.png",
+                            "animation": "night/step1-take-blanket.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step1.mp3"
+                        },
+                        {
+                            "step": 2,
+                            "instruction": "Spread the blanket over your body.",
+                            "image": "step2-spread-blanket.png",
+                            "animation": "night/step2-spread-blanket.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step2.mp3"
+                        },
+                        {
+                            "step": 3,
+                            "instruction": "Make yourself comfortable and rest.",
+                            "image": "step3-rest-under-blanket.png",
+                            "animation": "night/step3-rest-under-blanket.json",
+                            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step3.mp3"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
