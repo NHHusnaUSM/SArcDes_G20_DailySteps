@@ -1,164 +1,38 @@
-# DailySteps - Performance Module
+# Performance module
 
-## Overview
-The Performance Module records assessment results and
-generates student performance reports.
+Express mounts this router at `/performance`. Laravel forwards the signed-in user's bearer token from its server-side session.
 
-Updated to comply with the DailySteps Backend Modularity
-and Integration Standard.
+| Endpoint | Who can use it | Response |
+| --- | --- | --- |
+| `GET /performance/students` | Teacher | Assigned learners with attempt count, object progress and average score |
+| `GET /performance/report/:studentId` | Assigned teacher | Learner details, scores, dayparts, object breakdown and history |
+| `POST /performance/result` | Learner | The saved result, including the score and points |
 
-## Technologies
-- Node.js
-- Express.js
-- MySQL
-- mysql2
-- dotenv
+A missing or expired session returns 401. An incorrect role returns 403. A report for an unassigned or unknown learner returns 404.
 
-## Module Structure
+## Save an attempt
 
-routes/performance/
-- performance.routes.js: HTTP routes and validation
-- performance.db.js: Database queries and business logic
-- performance.sql: Standardized database schema
-- performance.test.js: Standalone local test server
-- PERFORMANCE_MODULE.md: Documentation
+Send an `attemptId` UUID and `durationSeconds` as a whole number from 0 to 86400. Use one of these two sets of additional fields.
 
-## Database Configuration
+- Guided object assessment uses numeric `routineId` and `objectId` plus `taps`, an ordered list of picture IDs including wrong choices. Use the IDs returned by `GET /activity/objects/:id`.
+- Five-picture assessment uses `period`, `activityId`, `quizId` and `pictureIds` in the learner's chosen order.
 
-- Unified database: dailystep
-- Shared connection: config/db.js
-- Local configuration: .env
-- Shareable configuration template: .env.example
+The session identifies the learner. Activity checks the submitted sequence against the database. A correct guided tap advances the learner by one step. Repeated wrong taps on the current step count as separate mistakes, but only one step loses first-try credit. For the five-picture quiz, Activity checks each position.
 
-The .env file must not be committed to GitHub.
+A score is the rounded percentage of steps correct on the first try. A perfect attempt earns 10 points. Other attempts earn zero. The first save returns 201. Retry a failed network request with the same UUID and payload to retrieve the saved result with 200. A conflicting submission returns 409. Generate a new UUID when the learner chooses to try again.
 
-Import the unified dailystep.sql before running the module.
-Activity and user records must exist before recording results.
+## Read a report
 
-## Foreign Key Relationships
+The average score uses each rounded attempt score. First-try accuracy counts steps across all measured attempts. For example, two of three steps followed by four of four steps gives scores of 67% and 100%, an average of 84% and a first-try accuracy of 86%.
 
-- ASSESSMENT_RESULTS.student_id references USERS.user_id.
-- ASSESSMENT_RESULTS.quiz_id references QUIZZES.id.
-- PERFORMANCE.result_id references ASSESSMENT_RESULTS.result_id.
+An object counts once after the learner completes its guided assessment. A routine counts once after all of its objects are complete. The report groups activities by their assigned daypart. Earlier results with only a correct or incorrect outcome remain in the history, attempt count and points total. They contribute no invented scores or timings.
 
-Student IDs use CHAR(36) UUID values.
+## Database and tests
 
-## Implemented Features
+Import the shared `dailystep.sql` for a fresh database. From `DailySteps_Backend`, run `npm run seed` to add the catalogue, teacher assignments schema and `ATTEMPT_DETAILS` table. Existing records stay in place.
 
-- Total completed activities
-- Total points earned
-- Completion percentage
-- Success rate
-- Progress over time
-- Assessment history
-- Performance reports
-- Assessment result submission
+Each submission writes `ASSESSMENT_RESULTS`, `ATTEMPT_DETAILS` and `PERFORMANCE` in one transaction. The unique attempt ID prevents duplicate points, including simultaneous retries.
 
-## API Endpoints
+Run `node --test routes/performance/performance.test.js` from the backend and `php artisan test --filter=PerformanceTest` from the frontend. The tests use mocked data and close the temporary HTTP listener when finished.
 
-### GET /api/performance/report/:studentId
-
-Retrieves the performance report for an existing learner.
-
-Example student UUID:
-
-00000000-0000-4000-8000-000000000001
-
-### POST /api/performance/result
-
-Records a validated assessment result.
-
-Example JSON request:
-
-{
-    "student_id": "00000000-0000-4000-8000-000000000001",
-    "quiz_id": "prepare-for-bed-sequence",
-    "is_correct": 1
-}
-
-## Standardized Errors
-
-All error responses follow this structure:
-
-{
-    "error": {
-        "code": "ERROR_CODE",
-        "message": "Readable error message."
-    }
-}
-
-Implemented error codes:
-- INVALID_STUDENT_ID
-- STUDENT_NOT_FOUND
-- INVALID_ASSESSMENT_DATA
-- QUIZ_NOT_FOUND
-- INTERNAL_ERROR
-
-## Scoring Rules
-
-- Correct assessment: 10 points per successful attempt.
-- Incorrect assessment: 0 points.
-- Completed activities are counted without duplicates.
-- Completion is measured against all available activities.
-- Success rate is correct attempts divided by total attempts.
-
-Scoring rules are provisional.
-
-## Local Testing
-
-From DailySteps_Backend, run:
-
-npm install
-
-node routes/performance/performance.test.js
-
-The standalone test server runs on:
-
-http://127.0.0.1:3001
-
-Local dummy learner accounts and sample quiz records
-must be available for testing.
-
-## Testing Results
-
-- Student 1 report: Passed
-- Student 2 report: Passed
-- Assessment submission and report update: Passed
-- Invalid student ID: Passed
-- Non-existent student: Passed
-- Non-existent quiz: Passed
-- Empty assessment history: Passed
-
-## Quality Attributes
-
-- Modularity: Independent feature folder.
-- Extensibility: Supports additional quizzes and activities.
-- Security: Environment-based database configuration.
-- Reliability: Transactions for assessment submissions.
-- Maintainability: Separated HTTP and database logic.
-- Data integrity: Foreign keys and input validation.
-
-## Backend Integration
-
-Load dotenv before importing modules in server.js.
-
-Register the Performance router:
-
-const performanceRouter = require('./routes/performance/performance.routes');
-
-app.use('/api/performance', performanceRouter);
-
-The integrated backend uses port 3000.
-
-The standalone test server is for local testing only.
-
-Authentication and authorization must be connected before
-exposing the endpoints to real users. The Activity backend
-must provide validated assessment results rather than
-trusting correctness submitted directly by learners.
-
-Full system integration is pending.
-
-## Developer
-
-Luqman - Performance Module
+Module owner: Luqman

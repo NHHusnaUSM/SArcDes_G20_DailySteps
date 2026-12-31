@@ -12,6 +12,7 @@ async function list(period) {
      FROM ACTIVITIES AS a
      JOIN ACTIVITY_PERIODS AS ap ON ap.activity_id = a.id
      JOIN PERIODS AS p ON p.id = ap.period_id
+     JOIN QUIZZES AS q ON q.activity_id = a.id AND q.quiz_type = 'sequence'
      ORDER BY p.display_order, a.id`
   )
   const activities = new Map()
@@ -32,7 +33,7 @@ async function findById(slug) {
      JOIN ACTIVITY_PERIODS AS ap ON ap.activity_id = a.id
      JOIN PERIODS AS p ON p.id = ap.period_id
      JOIN QUIZZES AS q ON q.activity_id = a.id
-     WHERE a.slug = ?
+     WHERE a.slug = ? AND q.quiz_type = 'sequence'
      ORDER BY p.display_order`,
     [slug]
   )

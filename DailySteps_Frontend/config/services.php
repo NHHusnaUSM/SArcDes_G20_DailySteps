@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'dailysteps' => [
+        'url' => env('DAILYSTEPS_API_URL', 'http://127.0.0.1:3000'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

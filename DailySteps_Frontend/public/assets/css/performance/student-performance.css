@@ -1,0 +1,426 @@
+/* =========================================
+   STUDENT PERFORMANCE (DAILYSTEPS LIGHT THEME)
+========================================= */
+
+.ds-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #F0E6CE;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(130, 108, 66, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-back-link:hover {
+    color: var(--ds-text-dark, #3B3226);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(130, 108, 66, 0.12);
+}
+
+/* Header Card */
+
+.ds-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(180deg, #FFFDF7 0%, #FFF2CF 100%);
+    border: 2px solid #FFFFFF;
+    border-radius: 26px;
+    padding: 24px 28px;
+    box-shadow: 0 5px 16px rgba(168, 125, 36, 0.1);
+}
+
+.ds-detail-avatar {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #6FD497 0%, #48B579 100%);
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(53, 143, 94, 0.2);
+}
+
+.ds-detail-header .ds-performance-label {
+    display: inline-block;
+    background: #FFFFFF;
+    color: var(--ds-caramel, #9A6B2F);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.ds-detail-header h1 {
+    overflow-wrap: anywhere;
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.75rem;
+    font-weight: 900;
+    margin: 6px 0 3px;
+}
+
+.ds-detail-header p {
+    color: var(--ds-text-muted, #6E6252);
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Section Cards */
+
+.ds-detail-section {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFA 100%);
+    border: 2px solid #FFFFFF;
+    border-radius: 26px;
+    padding: 26px 28px;
+    box-shadow: 0 5px 18px rgba(130, 108, 66, 0.07);
+}
+
+.ds-section-heading {
+    margin-bottom: 22px;
+}
+
+.ds-section-heading h2 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+.ds-section-heading p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Overview Metric Cards */
+
+.ds-overview-card {
+    background: linear-gradient(180deg, #F8FCFF 0%, #EAF6FF 100%);
+    border: 1.5px solid #DCEEF9;
+    border-radius: 22px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(70, 140, 190, 0.07);
+}
+
+.ds-overview-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--ds-teal-ink, #164E63);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(70, 140, 190, 0.12);
+}
+
+.ds-overview-card h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.ds-overview-card p {
+    color: var(--ds-text-muted, #5C6E78);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Learning Stage Cards */
+
+.ds-stage-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9F7FF 100%);
+    border: 1.5px solid #EAE4F7;
+    border-radius: 22px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(115, 95, 175, 0.07);
+}
+
+.ds-stage-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(180deg, #F1ECFF 0%, #E2D9FA 100%);
+    color: #563F96;
+    border: 2px solid #FFFFFF;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(115, 95, 175, 0.12);
+}
+
+.ds-stage-card h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.ds-stage-status {
+    display: inline-block;
+    color: #5E4E87;
+    background: #F2EEFF;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.ds-subsection-title {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.05rem;
+    font-weight: 900;
+    margin: 22px 0 14px;
+}
+
+/* Daypart Cards */
+
+.ds-period-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+    border: 1.5px solid #F3E6C8;
+    border-radius: 22px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(130, 108, 66, 0.07);
+}
+
+.ds-period-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ds-period-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(180deg, #FFE8A3 0%, #FBBF36 100%);
+    color: var(--ds-text-dark, #3B3226);
+    border: 2px solid #FFFFFF;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(217, 155, 30, 0.16);
+}
+
+.ds-period-heading div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-period-heading h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1rem;
+    font-weight: 900;
+    margin: 0 0 2px;
+}
+
+.ds-period-heading p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.ds-period-heading strong {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+/* Progress Bar */
+
+.ds-detail-progress {
+    height: 10px;
+    background: #F1EFE9;
+    border-radius: 999px;
+}
+
+.ds-detail-progress .progress-bar {
+    background: linear-gradient(90deg, #6FD497, #FBBF36);
+    border-radius: 999px;
+}
+
+/* History Tables */
+
+.ds-history-table {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+.ds-history-table thead th {
+    background: #FFF6DF;
+    color: var(--ds-caramel, #8A5E22);
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    padding: 13px 14px;
+    border-bottom: 2px solid #F0DDB0;
+}
+
+.ds-history-table thead th:first-child {
+    border-top-left-radius: 14px;
+}
+
+.ds-history-table thead th:last-child {
+    border-top-right-radius: 14px;
+}
+
+.ds-history-table tbody td {
+    color: var(--ds-text-muted, #615749);
+    font-weight: 600;
+    padding: 14px;
+    border-color: #F2E8D2;
+}
+
+.ds-history-table strong {
+    color: var(--ds-text-dark, #3B3226);
+    font-weight: 900;
+}
+
+.ds-status-badge {
+    display: inline-block;
+    background: #E3F9EC;
+    color: #216E45;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Activity & Recommendation Items */
+
+.ds-activity-history {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ds-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #FFFDF8;
+    border: 1.5px solid #F5EBD4;
+    border-radius: 18px;
+}
+
+.ds-activity-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #FFE8A3 0%, #FBBF36 100%);
+    color: var(--ds-text-dark, #3B3226);
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    box-shadow: 0 2px 6px rgba(217, 155, 30, 0.16);
+}
+
+.ds-activity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-activity-info h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 0.94rem;
+    font-weight: 900;
+    margin: 0 0 3px;
+}
+
+.ds-activity-info p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Empty State */
+
+.ds-empty-history {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--ds-text-muted, #7A6E5D);
+}
+
+.ds-empty-history i {
+    display: block;
+    font-size: 2.2rem;
+    color: #E5BC5E;
+    margin-bottom: 10px;
+}
+
+.ds-empty-history p {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .ds-detail-section {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .ds-detail-header {
+        padding: 20px;
+        border-radius: 22px;
+        gap: 14px;
+    }
+
+    .ds-detail-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 1.7rem;
+        border-radius: 18px;
+    }
+
+    .ds-detail-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .ds-overview-card {
+        padding: 15px;
+    }
+
+    .ds-overview-card h3 {
+        font-size: 1.45rem;
+    }
+}

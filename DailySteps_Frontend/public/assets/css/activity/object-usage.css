@@ -1,0 +1,313 @@
+
+/* =========================================
+   OBJECT USAGE
+========================================= */
+
+.object-usage-container {
+    max-width: 760px;
+}
+
+.step-cards-container {
+    max-width: 560px;
+}
+
+.step-instruction {
+    max-width: 420px;
+}
+
+/* =========================================
+   PROGRESS TRAIL
+========================================= */
+
+.progress-trail-wrapper {
+    max-width: 520px;
+}
+
+.progress-trail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trail-node {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 4px solid #FFFFFF;
+    font-size: 1.15rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.trail-node .node-check {
+    display: none;
+    font-size: 1.35rem;
+}
+
+.trail-node.is-locked {
+    background: linear-gradient(180deg, #FFFFFF, #FFF3D4);
+    color: #B39B68;
+    box-shadow: 0 4px 0 #E8D5A8;
+}
+
+.trail-node.is-active {
+    background: linear-gradient(
+        180deg,
+        var(--ds-honey-light),
+        var(--ds-honey)
+    );
+    color: var(--ds-text-dark);
+    transform: scale(1.16);
+    box-shadow:
+        inset 0 4px 5px rgba(255, 255, 255, 0.78),
+        0 4px 0 var(--ds-honey-shadow),
+        0 0 0 6px rgba(251, 191, 54, 0.25);
+}
+
+.trail-node.is-done {
+    background: linear-gradient(180deg, #6FD497, var(--ds-sage));
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 var(--ds-sage-shadow);
+}
+
+.trail-node.is-done .node-label {
+    display: none;
+}
+
+.trail-node.is-done .node-check {
+    display: inline-block;
+}
+
+.trail-connector {
+    flex: 1;
+    height: 7px;
+    min-width: 30px;
+    margin: 0 6px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 2px 4px rgba(130, 108, 66, 0.12);
+    transition: background 0.35s ease;
+}
+
+.trail-connector.is-done {
+    background: linear-gradient(90deg, var(--ds-sage), var(--ds-honey));
+}
+
+/* =========================================
+   STEP SLIDES
+========================================= */
+
+.step-slide.is-visible {
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   CORNER BUTTONS
+========================================= */
+
+.step-corner-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 3;
+    transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease;
+}
+
+.step-corner-btn::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    right: 8px;
+    height: 36%;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.75),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Previous Step */
+
+.step-back-btn {
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF7E2 100%);
+    box-shadow:
+        inset 0 3px 5px rgba(255, 255, 255, 0.9),
+        0 4px 0 #E5CFA0,
+        0 6px 12px rgba(130, 108, 66, 0.14);
+}
+
+.step-back-chevron {
+    width: 22px;
+    height: 22px;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s ease;
+}
+
+.step-back-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+}
+
+.step-back-btn:hover .step-back-chevron {
+    transform: translateX(-2px);
+}
+
+.step-back-btn:active {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 2px 0 #E5CFA0;
+}
+
+/* Replay Voice */
+
+.step-sound-btn {
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(180deg, #EBF8FF 0%, #BFE7FF 100%);
+    color: var(--ds-teal-ink, #164E63);
+    box-shadow:
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
+        0 4px 0 #82C2E6,
+        0 6px 12px rgba(70, 140, 190, 0.18);
+}
+
+.step-sound-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+}
+
+.step-sound-btn:active {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 2px 0 #82C2E6;
+}
+
+/* =========================================
+   STEP BADGE
+========================================= */
+
+.step-badge {
+    background: linear-gradient(180deg, #FFF9EB, #FFEFCA);
+    color: var(--ds-caramel);
+    font-weight: 900;
+    font-size: 0.9rem;
+    padding: 7px 20px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 3px 0 #EED79E;
+}
+
+/* =========================================
+   STEP ANIMATION / IMAGE
+========================================= */
+
+.step-stage {
+    width: 225px;
+    height: 225px;
+    border-radius: 36px;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #FFFFFF 0%,
+        #EBF7FF 65%,
+        #FFF9E6 100%
+    );
+    border: 4px solid #FFFFFF;
+    box-shadow:
+        inset 0 -6px 12px rgba(130, 195, 235, 0.18),
+        0 8px 18px rgba(130, 108, 66, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.step-lottie {
+    width: 195px;
+    height: 195px;
+}
+
+.step-fallback-img {
+    max-width: 190px;
+    max-height: 190px;
+    object-fit: contain;
+}
+
+/* =========================================
+   COMPLETION
+========================================= */
+
+.complete-trophy {
+    font-size: 4.5rem;
+    line-height: 1;
+    animation: bounceTrophy 1.8s ease-in-out infinite;
+}
+
+@keyframes bounceTrophy {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.08);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+    .trail-node {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+
+    .trail-connector {
+        min-width: 12px;
+        margin: 0 3px;
+    }
+
+    .step-stage {
+        width: 195px;
+        height: 195px;
+    }
+
+    .step-lottie {
+        width: 165px;
+        height: 165px;
+    }
+
+    .step-fallback-img {
+        max-width: 160px;
+        max-height: 160px;
+    }
+}

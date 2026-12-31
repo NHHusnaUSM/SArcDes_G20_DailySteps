@@ -1,44 +1,23 @@
-# DailySteps Activity module
+# Activity module
 
-Activity provides the learner menu, object recognition cards, tutorials and five-picture quizzes. The server reads the shared MySQL database. The JSON catalogue is a fixture for offline tests and media planning.
+Laravel loads the learner dashboard and lessons through the Express API. The browser posts answers to Laravel with CSRF protection. Express checks the learner session and validates the picture IDs against MySQL.
 
-## Run on TIUN
+## Guided routines
 
-From the repository root, use Node.js 24 and PowerShell.
+See [the setup guide](../../../INTEGRATION.md) for database preparation and startup.
 
-```powershell
-Set-Location .\DailySteps_Backend
-npm.cmd install
-npm.cmd test
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-```
+| GET request | Returned in the data field |
+| --- | --- |
+| `/activity/periods` | Ordered daily periods |
+| `/activity/routines?period=morning` | Routine cards for one period |
+| `/activity/routines/1` | Recognition cards for the selected routine |
+| `/activity/objects/101` | Ordered steps, media, picture IDs and the next object |
 
-Enter your local database settings in the backend `.env`. Keep that file private. This checkout already tracks some dependencies. Keep generated changes under `node_modules` out of your commit.
+The seed reads `routines.json` and links each assessed object to one activity and one guided quiz. Reuse neither routine IDs nor object IDs. Media paths start with `assets/`. Give each object three or four steps. To add a lesson, add the assets and catalogue entry, then run `npm run seed`. Existing entries are preserved. Changes to an existing lesson need an explicit migration.
 
-For a new database, run [dailystep.sql](../../dailystep.sql) first. Select `dailystep` and run [activity.sql](activity.sql) to insert the four examples. If the team already installed its unified schema, use just the Activity seed after confirming the columns match. The shared script creates missing tables and leaves existing definitions unchanged. It cannot migrate a conflicting schema.
+[assessment.js](assessment.js) checks the guided sequence and calculates first-try credit. [Performance](../performance/PERFORMANCE_MODULE.md) saves the result, mistakes, timing and points. Only submissions to `POST /performance/result` write assessment data.
 
-```powershell
-npm.cmd start
-```
-
-In a second PowerShell window, check the public endpoint.
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:3000/health
-```
-
-The expected result is `{"status":"ok"}`. The health check confirms the HTTP server is running. Activity requires a database connection and a learner token issued by Authentication. The TIUN branch has empty Auth and Performance route placeholders. Their owners will mount those modules during integration. A request without a token returns 401.
-
-After login in the integrated app, use the returned token for requests. The example reads it from your current shell.
-
-```powershell
-$headers = @{ Authorization = "Bearer $env:DAILYSTEPS_TOKEN" }
-$api = 'http://127.0.0.1:3000/activity'
-(Invoke-RestMethod "$api/periods" -Headers $headers).data
-(Invoke-RestMethod "$api/activities?period=morning" -Headers $headers).data
-```
-
-## Learning flow and API
+## Original five-picture quizzes
 
 Assignment 1 puts object recognition and guided use in a single activity. Choose a period, then an activity. Show its objects, match each purpose to its object using `objectId`, teach the steps in order, then offer the picture quiz. A retry can request a fresh shuffle.
 
@@ -107,13 +86,13 @@ app.use('/activity', activityRouter)
 - Keep public activity IDs as slugs. Internal foreign keys use `ACTIVITIES.id` (BIGINT UNSIGNED). Performance links `ASSESSMENT_RESULTS.quiz_id` to `QUIZZES.id` (VARCHAR(128)) and `student_id` to `USERS.user_id` (CHAR(36)).
 - The server-side `validateAttempt({ activityId, quizId, period, pictureIds })` method returns one boolean per position in `correctByPosition`. Performance owns scoring and saved attempts. The six GET endpoints never write results.
 
-## Adding an activity
+## Adding a five-picture activity
 
 Use a unique lowercase hyphenated slug, a unique quiz ID and at least one period. Add ordered objects with names, purposes, descriptions and narration. Give each activity exactly five ordered steps with distinct opaque six-character picture IDs, instructions and descriptions. Include a quiz prompt and type. Insert new records in the shared database. The seed only inserts missing records, so apply specific updates for changes to existing rows.
 
 Keep [content.json](content.json) in sync for the tests. The [HTTP suite](activity.routes.test.js) demonstrates adding Pack a Bag to two periods without changing the routes. [Service tests](activity.service.test.js) check retries and invalid pictures. [Database tests](activity.db.test.js) check the query interface. These tests run offline with database calls replaced by test data.
 
-### Media manifest for Husna
+### Optional images and audio for the original quizzes
 
 [content.json](content.json) is also the item-by-item brief for **11 object pictures and 20 step pictures**. The quiz reuses the step pictures. The starter data has no media paths. For each entry, use its `alt` as the illustration brief and its narration or instruction as the optional recording script. Review the wording and pictures with the instructors.
 

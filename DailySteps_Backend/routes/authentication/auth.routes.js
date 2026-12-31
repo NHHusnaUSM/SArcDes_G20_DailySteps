@@ -8,38 +8,67 @@ function sendError(res, status, code, message) {
   return res.status(status).json({ error: { code, message } });
 }
 
+function clean(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function validEmail(email) {
+  return [...email].length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validPassword(password) {
+  if (typeof password !== 'string') return false;
+  const length = [...password].length;
+  return length >= 12 && length <= 128;
+}
+
+router.get('/teachers', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ data: await authService.listTeachers() });
+});
+
 router.post('/register', async (req, res) => {
-  const body = req.body || {};
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const classroom = typeof body.classroom === 'string' ? body.classroom.trim() : '';
-  const password = body.password;
-  const disability = body.type_of_disability;
+  const { role = 'learner', assigned_teacher_id, type_of_disability, password, invitation_code } = req.body || {};
+  const name = clean(req.body?.name);
+  const email = clean(req.body?.email);
+  const classroom = clean(req.body?.classroom);
 
-  if (!name || name.length > 120 || !classroom || classroom.length > 100) {
-    return sendError(res, 400, 'INVALID_INPUT', 'Enter a valid name and classroom.');
+  if (!name || [...name].length > 120) {
+    return sendError(res, 400, 'INVALID_NAME', 'Enter a name of up to 120 characters.');
   }
-
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!validEmail(email)) {
     return sendError(res, 400, 'INVALID_EMAIL', 'Enter a valid email address.');
   }
-
-  if (typeof password !== 'string' || password.length < 12 || password.length > 128) {
+  if (!validPassword(password)) {
     return sendError(res, 400, 'INVALID_PASSWORD', 'Use a password of 12 to 128 characters.');
   }
-
-  if (disability != null && (typeof disability !== 'string' || disability.length > 120)) {
-    return sendError(res, 400, 'INVALID_INPUT', 'Use up to 120 characters for disability type.');
-  }
-
-  if (body.role !== undefined && body.role !== 'learner') {
-    return sendError(res, 400, 'INVALID_ROLE', 'This form creates learner accounts only.');
+  if (role === 'teacher') {
+    if (!authService.validInvitation(invitation_code)) {
+      return sendError(res, 403, 'INVALID_INVITATION', 'A valid teacher invitation is required.');
+    }
+    if (!classroom || [...classroom].length > 100) {
+      return sendError(res, 400, 'INVALID_CLASSROOM', 'Enter a classroom of up to 100 characters.');
+    }
+  } else if (role === 'learner') {
+    if (typeof assigned_teacher_id !== 'string' ||
+        !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(assigned_teacher_id)) {
+      return sendError(res, 400, 'INVALID_TEACHER', 'Choose a teacher from the list.');
+    }
+    if (type_of_disability != null &&
+        (typeof type_of_disability !== 'string' || [...type_of_disability].length > 120)) {
+      return sendError(res, 400, 'INVALID_DISABILITY', 'Use up to 120 characters for disability type.');
+    }
+  } else {
+    return sendError(res, 400, 'INVALID_ROLE', 'Choose Learner or Teacher.');
   }
 
   try {
-    const user = await authService.registerLearner({
-      name, email, classroom, password, type_of_disability: disability
+    const user = await authService.register({
+      name, email, password, role, classroom, assigned_teacher_id, type_of_disability
     });
+    if (!user) {
+      return sendError(res, 400, 'INVALID_TEACHER', 'This teacher is no longer available. Choose another teacher.');
+    }
     return res.status(201).json(user);
   } catch (error) {
     if (error.code === 'ER_DUP_ENTRY') {
@@ -50,10 +79,10 @@ router.post('/register', async (req, res) => {
 });
 
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body || {};
+  const email = clean(req.body?.email);
+  const password = req.body?.password;
 
-  if (typeof email !== 'string' || !email.trim() ||
-      typeof password !== 'string' || !password || password.length > 128) {
+  if (!validEmail(email) || !validPassword(password)) {
     return sendError(res, 400, 'INVALID_INPUT', 'Enter a valid email and password.');
   }
 
@@ -84,6 +113,11 @@ router.post('/logout', async (req, res) => {
   } catch {
     return sendError(res, 500, 'INTERNAL_ERROR', 'Unable to log out right now.');
   }
+});
+
+router.get('/me', requireRole('learner', 'teacher'), (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  return res.json({ data: req.user });
 });
 
 router.get('/teacher/me', requireRole('teacher'), (req, res) => {

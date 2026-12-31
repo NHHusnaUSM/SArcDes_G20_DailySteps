@@ -1,0 +1,178 @@
+
+.ds-login-page {
+    background: transparent;
+}
+
+.ds-login-mascot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+}
+
+.ds-login-mascot svg {
+    width: 220px;
+    max-width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.ds-login-welcome {
+    color: #245B48;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+.ds-login-welcome span {
+    display: block;
+    color: #E7A83E;
+}
+
+.ds-login-description {
+    color: #61756B;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.ds-login-decoration {
+    color: #668477;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+.ds-login-decoration i {
+    color: #E7A83E;
+    margin-right: 7px;
+}
+
+.ds-login-card {
+    background: #FFFFFF;
+    padding: 38px;
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(36, 91, 72, 0.09);
+}
+
+.ds-login-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #EAF5EF;
+    color: #245B48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 15px;
+}
+
+.ds-login-title {
+    color: #245B48;
+    font-weight: 800;
+}
+
+.ds-login-subtitle {
+    color: #84938A;
+    font-size: 0.9rem;
+}
+
+.ds-login-label {
+    display: block;
+    color: #345D4D;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.ds-login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ds-login-input-wrapper > i:first-child {
+    position: absolute;
+    left: 15px;
+    color: #8A9D91;
+    z-index: 2;
+}
+
+.ds-login-input-wrapper .form-control {
+    min-height: 52px;
+    border: 1px solid #DCE8E0;
+    border-radius: 13px;
+    padding-left: 43px;
+    padding-right: 45px;
+    font-size: 0.9rem;
+}
+
+.ds-login-input-wrapper .form-control:focus {
+    border-color: #69A88A;
+    box-shadow: 0 0 0 3px rgba(105, 168, 138, 0.13);
+}
+
+.ds-password-toggle {
+    position: absolute;
+    right: 13px;
+    border: none;
+    background: transparent;
+    color: #809489;
+    font-size: 1.1rem;
+}
+
+.ds-remember-label {
+    color: #687B70;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ds-login-button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    background: #245B48;
+    color: white;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.ds-login-button:hover {
+    background: #194735;
+    transform: translateY(-2px);
+}
+
+.ds-login-register {
+    color: #819087;
+    font-size: 0.9rem;
+}
+
+.ds-login-register a {
+    color: #245B48;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ds-login-register a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+
+    .ds-login-card {
+        padding: 28px 22px;
+    }
+
+    .ds-login-mascot {
+        min-height: 150px;
+    }
+
+    .ds-login-mascot svg {
+        height: 150px;
+        width: 150px;
+    }
+
+    .ds-login-decoration {
+        margin-bottom: 10px;
+    }
+}

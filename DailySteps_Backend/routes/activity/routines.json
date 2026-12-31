@@ -1,0 +1,717 @@
+[
+  {
+    "id": 1,
+    "period": "morning",
+    "name": "Brush Your Teeth",
+    "description": "Learn how to brush your teeth.",
+    "animation": "assets/lottie/routines/morning/brushing.lottie",
+    "audio": "assets/audio/routines/morning/1-brush-your-teeth/1.mp3",
+    "objects": [
+      {
+        "id": 101,
+        "name": "Toothbrush",
+        "description": "Used to clean your teeth.",
+        "animation": "assets/lottie/objects/morning/toothbrush.json",
+        "audio": "assets/audio/routines/morning/1-brush-your-teeth/objects/101.mp3",
+        "steps": [
+          {
+            "instruction": "Put the toothpaste on the toothbrush.",
+            "animation": "assets/lottie/objects/morning/brushing_step1.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step1.mp3"
+          },
+          {
+            "instruction": "Brush your teeth.",
+            "animation": "assets/lottie/objects/morning/brushing_step2.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step2.mp3"
+          },
+          {
+            "instruction": "Your teeth are clean!",
+            "animation": "assets/lottie/objects/morning/done_brushing_v2.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/101_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 102,
+        "name": "Toothpaste",
+        "description": "Used with a toothbrush to clean your teeth.",
+        "animation": "assets/lottie/objects/morning/toothpaste.json",
+        "audio": "assets/audio/routines/morning/1-brush-your-teeth/objects/102.mp3",
+        "steps": [
+          {
+            "instruction": "Open the toothpaste cap.",
+            "animation": "assets/lottie/objects/morning/step1-open-cap.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/102_step1.mp3"
+          },
+          {
+            "instruction": "Squeeze a small amount of toothpaste onto your toothbrush.",
+            "animation": "assets/lottie/objects/morning/step2-squeeze-toothpaste.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/102_step2.mp3"
+          },
+          {
+            "instruction": "Close the toothpaste cap.",
+            "animation": "assets/lottie/objects/morning/step3-close-cap.json",
+            "audio": "assets/audio/routines/morning/1-brush-your-teeth/steps/102_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "period": "morning",
+    "name": "Take a Bath",
+    "description": "Learn how to clean your body.",
+    "animation": "assets/lottie/routines/morning/shower.json",
+    "audio": "assets/audio/routines/morning/2-take-a-bath/2.mp3",
+    "objects": [
+      {
+        "id": 201,
+        "name": "Soap",
+        "description": "Used to clean your body.",
+        "animation": "assets/lottie/objects/morning/soap.json",
+        "audio": "assets/audio/routines/morning/2-take-a-bath/objects/201.mp3",
+        "steps": [
+          {
+            "instruction": "Wet your body with water.",
+            "animation": "assets/lottie/objects/morning/step1-wet-body.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step1.mp3"
+          },
+          {
+            "instruction": "Rub soap gently onto your body.",
+            "animation": "assets/lottie/objects/morning/step2-use-soap.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step2.mp3"
+          },
+          {
+            "instruction": "Rinse your body with clean water.",
+            "animation": "assets/lottie/objects/morning/step3-rinse-body.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/201_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 202,
+        "name": "Shampoo",
+        "description": "Used to wash your hair.",
+        "animation": "assets/lottie/objects/morning/shampoo.json",
+        "audio": "assets/audio/routines/morning/2-take-a-bath/objects/202.mp3",
+        "steps": [
+          {
+            "instruction": "Wet your hair with water.",
+            "animation": "assets/lottie/objects/morning/step1-wet-hair.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step1.mp3"
+          },
+          {
+            "instruction": "Put a small amount of shampoo on your hand.",
+            "animation": "assets/lottie/objects/morning/step2-shampoo-hand.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step2.mp3"
+          },
+          {
+            "instruction": "Gently massage the shampoo into your hair.",
+            "animation": "assets/lottie/objects/morning/step3-wash-hair.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step3.mp3"
+          },
+          {
+            "instruction": "Rinse your hair thoroughly with water.",
+            "animation": "assets/lottie/objects/morning/step4-rinse-hair.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/202_step4.mp3"
+          }
+        ]
+      },
+      {
+        "id": 203,
+        "name": "Towel",
+        "description": "Used to dry your body.",
+        "animation": "assets/lottie/objects/morning/towel.json",
+        "audio": "assets/audio/routines/morning/2-take-a-bath/objects/203.mp3",
+        "steps": [
+          {
+            "instruction": "Take a clean towel.",
+            "animation": "assets/lottie/objects/morning/step1-take-towel.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step1.mp3"
+          },
+          {
+            "instruction": "Wrap the towel around your body.",
+            "animation": "assets/lottie/objects/morning/step2-wrap-towel.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step2.mp3"
+          },
+          {
+            "instruction": "Gently dry your body.",
+            "animation": "assets/lottie/objects/morning/step3-dry-body.json",
+            "audio": "assets/audio/routines/morning/2-take-a-bath/steps/203_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "period": "morning",
+    "name": "Breakfast",
+    "description": "Learn your morning breakfast routine.",
+    "animation": "assets/lottie/routines/morning/breakfast.lottie",
+    "audio": "assets/audio/routines/morning/3-breakfast/3.mp3",
+    "objects": [
+      {
+        "id": 301,
+        "name": "Plate",
+        "description": "Used to hold your breakfast food.",
+        "animation": "assets/lottie/objects/morning/plate.json",
+        "audio": "assets/audio/routines/morning/3-breakfast/objects/301.mp3",
+        "steps": [
+          {
+            "instruction": "Place the plate on the table.",
+            "animation": "assets/lottie/objects/morning/step1-place-plate.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step1.mp3"
+          },
+          {
+            "instruction": "Put your breakfast on the plate.",
+            "animation": "assets/lottie/objects/morning/step2-food-on-plate.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step2.mp3"
+          },
+          {
+            "instruction": "Sit down and enjoy your breakfast.",
+            "animation": "assets/lottie/objects/morning/step3-eat-breakfast.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/301_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 302,
+        "name": "Spoon",
+        "description": "Used to scoop and eat your food.",
+        "animation": "assets/lottie/objects/morning/spoon.json",
+        "audio": "assets/audio/routines/morning/3-breakfast/objects/302.mp3",
+        "steps": [
+          {
+            "instruction": "Hold the spoon properly.",
+            "animation": "assets/lottie/objects/morning/step1-hold-spoon.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step1.mp3"
+          },
+          {
+            "instruction": "Scoop a small amount of food.",
+            "animation": "assets/lottie/objects/morning/step2-scoop-food.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step2.mp3"
+          },
+          {
+            "instruction": "Bring the spoon gently to your mouth.",
+            "animation": "assets/lottie/objects/morning/step3-eat-with-spoon.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/302_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 303,
+        "name": "Cup",
+        "description": "Used to drink water or milk.",
+        "animation": "assets/lottie/objects/morning/cup.json",
+        "audio": "assets/audio/routines/morning/3-breakfast/objects/303.mp3",
+        "steps": [
+          {
+            "instruction": "Hold the cup with both hands.",
+            "animation": "assets/lottie/objects/morning/step1-hold-cup.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step1.mp3"
+          },
+          {
+            "instruction": "Take a small sip of your drink.",
+            "animation": "assets/lottie/objects/morning/step2-sip-drink.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step2.mp3"
+          },
+          {
+            "instruction": "Place the cup gently back on the table.",
+            "animation": "assets/lottie/objects/morning/step3-place-cup.json",
+            "audio": "assets/audio/routines/morning/3-breakfast/steps/303_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "period": "afternoon",
+    "name": "Wash Your Hands",
+    "description": "Learn how to wash your hands.",
+    "animation": "assets/lottie/routines/afternoon/wash-hands.json",
+    "audio": "assets/audio/routines/afternoon/4-wash-your-hands/4.mp3",
+    "objects": [
+      {
+        "id": 401,
+        "name": "Hand Soap",
+        "description": "Used to clean your hands.",
+        "animation": "assets/lottie/objects/afternoon/hand-soap.json",
+        "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/401.mp3",
+        "steps": [
+          {
+            "instruction": "Wet your hands with clean water.",
+            "animation": "assets/lottie/objects/afternoon/step1-wet-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step1.mp3"
+          },
+          {
+            "instruction": "Put soap on your hands.",
+            "animation": "assets/lottie/objects/afternoon/step2-apply-soap.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step2.mp3"
+          },
+          {
+            "instruction": "Rub your palms, fingers and the backs of your hands.",
+            "animation": "assets/lottie/objects/afternoon/step3-rub-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step3.mp3"
+          },
+          {
+            "instruction": "Rinse your hands with clean water.",
+            "animation": "assets/lottie/objects/afternoon/step4-rinse-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/401_step4.mp3"
+          }
+        ]
+      },
+      {
+        "id": 402,
+        "name": "Water",
+        "description": "Used to wash away dirt and soap.",
+        "animation": "assets/lottie/objects/afternoon/water.json",
+        "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/402.mp3",
+        "steps": [
+          {
+            "instruction": "Turn on the tap.",
+            "animation": "assets/lottie/objects/afternoon/step1-turn-on-tap.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step1.mp3"
+          },
+          {
+            "instruction": "Wet your hands with clean water.",
+            "animation": "assets/lottie/objects/afternoon/step2-wet-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step2.mp3"
+          },
+          {
+            "instruction": "Rinse all the soap from your hands.",
+            "animation": "assets/lottie/objects/afternoon/step3-rinse-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step3.mp3"
+          },
+          {
+            "instruction": "Turn off the tap.",
+            "animation": "assets/lottie/objects/afternoon/step4-turn-off-tap.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/402_step4.mp3"
+          }
+        ]
+      },
+      {
+        "id": 403,
+        "name": "Hand Towel",
+        "description": "Used to dry your hands.",
+        "animation": "assets/lottie/objects/afternoon/hand-towel.json",
+        "audio": "assets/audio/routines/afternoon/4-wash-your-hands/objects/403.mp3",
+        "steps": [
+          {
+            "instruction": "Take a clean hand towel.",
+            "animation": "assets/lottie/objects/afternoon/step1-take-towel.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step1.mp3"
+          },
+          {
+            "instruction": "Gently dry both hands with the towel.",
+            "animation": "assets/lottie/objects/afternoon/step2-dry-hands.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step2.mp3"
+          },
+          {
+            "instruction": "Hang the towel to dry.",
+            "animation": "assets/lottie/objects/afternoon/step3-hang-towel.json",
+            "audio": "assets/audio/routines/afternoon/4-wash-your-hands/steps/403_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "period": "afternoon",
+    "name": "Eat Lunch",
+    "description": "Learn your lunchtime routine.",
+    "animation": "assets/lottie/routines/afternoon/eat-lunch.lottie",
+    "audio": "assets/audio/routines/afternoon/5-eat-lunch/5.mp3",
+    "objects": [
+      {
+        "id": 501,
+        "name": "Plate",
+        "description": "Used to hold food.",
+        "animation": "assets/lottie/objects/afternoon/plate.json",
+        "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/501.mp3",
+        "steps": [
+          {
+            "instruction": "Place the plate on the table.",
+            "animation": "assets/lottie/objects/afternoon/step1-place-plate.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step1.mp3"
+          },
+          {
+            "instruction": "Put your food on the plate.",
+            "animation": "assets/lottie/objects/afternoon/step2-food-on-plate.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step2.mp3"
+          },
+          {
+            "instruction": "Keep your plate on the table while eating.",
+            "animation": "assets/lottie/objects/afternoon/step3-eating-plate.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/501_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 502,
+        "name": "Spoon",
+        "description": "Used to scoop and eat food.",
+        "animation": "assets/lottie/objects/afternoon/spoon.json",
+        "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/502.mp3",
+        "steps": [
+          {
+            "instruction": "Hold the spoon properly.",
+            "animation": "assets/lottie/objects/afternoon/step1-hold-spoon.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step1.mp3"
+          },
+          {
+            "instruction": "Scoop a small amount of food.",
+            "animation": "assets/lottie/objects/afternoon/step2-scoop-food.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step2.mp3"
+          },
+          {
+            "instruction": "Bring the spoon gently to your mouth.",
+            "animation": "assets/lottie/objects/afternoon/step3-eat-with-spoon.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/502_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 503,
+        "name": "Fork",
+        "description": "Used to pick up food.",
+        "animation": "assets/lottie/objects/afternoon/fork.json",
+        "audio": "assets/audio/routines/afternoon/5-eat-lunch/objects/503.mp3",
+        "steps": [
+          {
+            "instruction": "Hold the fork properly.",
+            "animation": "assets/lottie/objects/afternoon/step1-hold-fork.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step1.mp3"
+          },
+          {
+            "instruction": "Use the fork to pick up a small piece of food.",
+            "animation": "assets/lottie/objects/afternoon/step2-pick-up-food.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step2.mp3"
+          },
+          {
+            "instruction": "Bring the fork gently to your mouth.",
+            "animation": "assets/lottie/objects/afternoon/step3-eat-with-fork.json",
+            "audio": "assets/audio/routines/afternoon/5-eat-lunch/steps/503_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "period": "evening",
+    "name": "Take a Bath",
+    "description": "Freshen up after your day.",
+    "animation": "assets/lottie/routines/evening/shower.json",
+    "audio": "assets/audio/routines/evening/6-take-a-bath/6.mp3",
+    "objects": [
+      {
+        "id": 601,
+        "name": "Soap",
+        "description": "Used to clean your body.",
+        "animation": "assets/lottie/objects/evening/soap.json",
+        "audio": "assets/audio/routines/evening/6-take-a-bath/objects/601.mp3",
+        "steps": [
+          {
+            "instruction": "Wet your body with water.",
+            "animation": "assets/lottie/objects/evening/step1-wet-body.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step1.mp3"
+          },
+          {
+            "instruction": "Rub soap gently onto your body.",
+            "animation": "assets/lottie/objects/evening/step2-use-soap.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step2.mp3"
+          },
+          {
+            "instruction": "Rinse your body with clean water.",
+            "animation": "assets/lottie/objects/evening/step3-rinse-body.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/601_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 602,
+        "name": "Shampoo",
+        "description": "Used to wash your hair.",
+        "animation": "assets/lottie/objects/evening/shampoo.json",
+        "audio": "assets/audio/routines/evening/6-take-a-bath/objects/602.mp3",
+        "steps": [
+          {
+            "instruction": "Wet your hair with water.",
+            "animation": "assets/lottie/objects/evening/step1-wet-hair.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step1.mp3"
+          },
+          {
+            "instruction": "Apply a small amount of shampoo.",
+            "animation": "assets/lottie/objects/evening/step2-shampoo-hand.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step2.mp3"
+          },
+          {
+            "instruction": "Massage your hair gently.",
+            "animation": "assets/lottie/objects/evening/step3-wash-hair.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step3.mp3"
+          },
+          {
+            "instruction": "Rinse your hair thoroughly.",
+            "animation": "assets/lottie/objects/evening/step4-rinse-hair.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/602_step4.mp3"
+          }
+        ]
+      },
+      {
+        "id": 603,
+        "name": "Towel",
+        "description": "Used to dry your body.",
+        "animation": "assets/lottie/objects/evening/towel.json",
+        "audio": "assets/audio/routines/evening/6-take-a-bath/objects/603.mp3",
+        "steps": [
+          {
+            "instruction": "Take a clean towel.",
+            "animation": "assets/lottie/objects/evening/step1-take-towel.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step1.mp3"
+          },
+          {
+            "instruction": "Wrap the towel around your body.",
+            "animation": "assets/lottie/objects/evening/step2-wrap-towel.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step2.mp3"
+          },
+          {
+            "instruction": "Gently dry your body.",
+            "animation": "assets/lottie/objects/evening/step3-dry-body.json",
+            "audio": "assets/audio/routines/evening/6-take-a-bath/steps/603_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "period": "evening",
+    "name": "Change Clothes",
+    "description": "Put on comfortable clothes.",
+    "animation": "assets/lottie/routines/evening/change-clothes.json",
+    "audio": "assets/audio/routines/evening/7-change-clothes/7.mp3",
+    "objects": [
+      {
+        "id": 701,
+        "name": "Shirt",
+        "description": "Worn to cover your upper body.",
+        "animation": "assets/lottie/objects/evening/shirt.json",
+        "audio": "assets/audio/routines/evening/7-change-clothes/objects/701.mp3",
+        "steps": [
+          {
+            "instruction": "Hold your shirt.",
+            "animation": "assets/lottie/objects/evening/step1-hold-shirt.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step1.mp3"
+          },
+          {
+            "instruction": "Put your head through the neck opening.",
+            "animation": "assets/lottie/objects/evening/step2-head-through-shirt.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step2.mp3"
+          },
+          {
+            "instruction": "Put your arms through the sleeves.",
+            "animation": "assets/lottie/objects/evening/step3-arms-through-sleeves.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step3.mp3"
+          },
+          {
+            "instruction": "Pull your shirt down comfortably.",
+            "animation": "assets/lottie/objects/evening/step4-adjust-shirt.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/701_step4.mp3"
+          }
+        ]
+      },
+      {
+        "id": 702,
+        "name": "Pants",
+        "description": "Worn to cover your lower body.",
+        "animation": "assets/lottie/objects/evening/pants.json",
+        "audio": "assets/audio/routines/evening/7-change-clothes/objects/702.mp3",
+        "steps": [
+          {
+            "instruction": "Hold your pants by the waistband.",
+            "animation": "assets/lottie/objects/evening/step1-hold-pants.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step1.mp3"
+          },
+          {
+            "instruction": "Put one leg into each leg opening.",
+            "animation": "assets/lottie/objects/evening/step2-legs-in-pants.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step2.mp3"
+          },
+          {
+            "instruction": "Pull your pants up to your waist.",
+            "animation": "assets/lottie/objects/evening/step3-pull-up-pants.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/702_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 703,
+        "name": "Hanger",
+        "description": "Used to hang clothes neatly.",
+        "animation": "assets/lottie/objects/evening/hanger.json",
+        "audio": "assets/audio/routines/evening/7-change-clothes/objects/703.mp3",
+        "steps": [
+          {
+            "instruction": "Hold the hanger.",
+            "animation": "assets/lottie/objects/evening/step1-hold-hanger.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step1.mp3"
+          },
+          {
+            "instruction": "Place your shirt on the hanger.",
+            "animation": "assets/lottie/objects/evening/step2-shirt-on-hanger.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step2.mp3"
+          },
+          {
+            "instruction": "Hang the clothes in the wardrobe.",
+            "animation": "assets/lottie/objects/evening/step3-hang-clothes.json",
+            "audio": "assets/audio/routines/evening/7-change-clothes/steps/703_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "period": "night",
+    "name": "Brush Your Teeth",
+    "description": "Brush your teeth before bed.",
+    "animation": "assets/lottie/routines/night/brushing.lottie",
+    "audio": "assets/audio/routines/night/8-brush-your-teeth/8.mp3",
+    "objects": [
+      {
+        "id": 801,
+        "name": "Toothbrush",
+        "description": "Used to clean your teeth before sleeping.",
+        "animation": "assets/lottie/objects/night/toothbrush.json",
+        "audio": "assets/audio/routines/night/8-brush-your-teeth/objects/801.mp3",
+        "steps": [
+          {
+            "instruction": "Put the toothpaste on the toothbrush.",
+            "animation": "assets/lottie/objects/night/brushing_step1.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step1.mp3"
+          },
+          {
+            "instruction": "Brush your teeth.",
+            "animation": "assets/lottie/objects/night/brushing_step2.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step2.mp3"
+          },
+          {
+            "instruction": "Your teeth are clean!",
+            "animation": "assets/lottie/objects/night/done_brushing_v2.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/801_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 802,
+        "name": "Toothpaste",
+        "description": "Used with a toothbrush to clean your teeth.",
+        "animation": "assets/lottie/objects/night/toothpaste.json",
+        "audio": "assets/audio/routines/night/8-brush-your-teeth/objects/802.mp3",
+        "steps": [
+          {
+            "instruction": "Open the toothpaste cap.",
+            "animation": "assets/lottie/objects/night/step1-open-cap.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step1.mp3"
+          },
+          {
+            "instruction": "Squeeze a small amount onto your toothbrush.",
+            "animation": "assets/lottie/objects/night/step2-squeeze-toothpaste.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step2.mp3"
+          },
+          {
+            "instruction": "Close the toothpaste cap.",
+            "animation": "assets/lottie/objects/night/step3-close-cap.json",
+            "audio": "assets/audio/routines/night/8-brush-your-teeth/steps/802_step3.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "period": "night",
+    "name": "Get Ready for Bed",
+    "description": "Prepare yourself for bedtime.",
+    "animation": "assets/lottie/routines/night/bedtime.lottie",
+    "audio": "assets/audio/routines/night/9-get-ready-for-bed/9.mp3",
+    "objects": [
+      {
+        "id": 901,
+        "name": "Pyjamas",
+        "description": "Comfortable clothes worn for sleeping.",
+        "animation": "assets/lottie/objects/night/pyjamas.json",
+        "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/901.mp3",
+        "steps": [
+          {
+            "instruction": "Choose your clean pyjamas.",
+            "animation": "assets/lottie/objects/night/step1-choose-pyjamas.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step1.mp3"
+          },
+          {
+            "instruction": "Put on your pyjama top.",
+            "animation": "assets/lottie/objects/night/step2-pyjama-top.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step2.mp3"
+          },
+          {
+            "instruction": "Put on your pyjama bottoms.",
+            "animation": "assets/lottie/objects/night/step3-pyjama-bottom.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/901_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 902,
+        "name": "Pillow",
+        "description": "Used to support your head while sleeping.",
+        "animation": "assets/lottie/objects/night/pillow.json",
+        "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/902.mp3",
+        "steps": [
+          {
+            "instruction": "Place the pillow at the top of your bed.",
+            "animation": "assets/lottie/objects/night/step1-place-pillow.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step1.mp3"
+          },
+          {
+            "instruction": "Adjust the pillow comfortably.",
+            "animation": "assets/lottie/objects/night/step2-adjust-pillow.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step2.mp3"
+          },
+          {
+            "instruction": "Rest your head on the pillow.",
+            "animation": "assets/lottie/objects/night/step3-rest-head.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/902_step3.mp3"
+          }
+        ]
+      },
+      {
+        "id": 903,
+        "name": "Blanket",
+        "description": "Used to keep your body warm while sleeping.",
+        "animation": "assets/lottie/objects/night/blanket.json",
+        "audio": "assets/audio/routines/night/9-get-ready-for-bed/objects/903.mp3",
+        "steps": [
+          {
+            "instruction": "Take your blanket.",
+            "animation": "assets/lottie/objects/night/step1-take-blanket.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step1.mp3"
+          },
+          {
+            "instruction": "Spread the blanket over your body.",
+            "animation": "assets/lottie/objects/night/step2-spread-blanket.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step2.mp3"
+          },
+          {
+            "instruction": "Make yourself comfortable and rest.",
+            "animation": "assets/lottie/objects/night/step3-rest-under-blanket.json",
+            "audio": "assets/audio/routines/night/9-get-ready-for-bed/steps/903_step3.mp3"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 const { createHash } = require('node:crypto');
 const db = require('../config/db');
 
-function requireRole(requiredRole) {
+function requireRole(...roles) {
   return async (req, res, next) => {
     const authorization = req.get('Authorization') || '';
     const match = /^Bearer ([a-f0-9]{64})$/i.exec(authorization);
@@ -16,7 +16,7 @@ function requireRole(requiredRole) {
 
     try {
       const [rows] = await db.execute(
-        `SELECT u.user_id, u.role
+        `SELECT u.user_id, u.role, u.name, u.email, u.classroom
          FROM AUTH_SESSIONS AS s
          JOIN USERS AS u ON u.user_id = s.user_id
          WHERE s.token_hash = ? AND s.expires_at > UTC_TIMESTAMP()`,
@@ -31,7 +31,7 @@ function requireRole(requiredRole) {
         });
       }
 
-      if (user.role !== requiredRole) {
+      if (!roles.includes(user.role)) {
         return res.status(403).json({
           error: { code: 'FORBIDDEN', message: 'Access denied for this role.' }
         });
@@ -47,7 +47,5 @@ function requireRole(requiredRole) {
     next();
   };
 }
-
-module.exports = requireRole;
 
 module.exports = requireRole;

@@ -2,6 +2,7 @@ const express = require('express')
 const requireRole = require('../../middleware/requireRole')
 const { createActivityService, ActivityError } = require('./activity.service')
 
+const routines = require('./routines')
 const router = express.Router()
 const service = createActivityService()
 const learner = requireRole('learner')
@@ -13,6 +14,9 @@ function get(path, read) {
 }
 
 get('/periods', () => service.listPeriods())
+get('/routines', req => routines.listRoutines(req.query.period))
+get('/routines/:id', req => routines.getRoutine(req.params.id))
+get('/objects/:id', req => routines.getObject(req.params.id))
 get('/activities', req => service.listActivities(req.query.period))
 get('/activities/:activityId', req => service.getActivity(req.params.activityId))
 get('/activities/:activityId/objects', req => service.getObjects(req.params.activityId))
