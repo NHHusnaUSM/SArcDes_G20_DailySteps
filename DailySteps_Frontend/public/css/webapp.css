@@ -1,0 +1,280 @@
+/* =========================================================
+   DAILYSTEPS — UNIFIED BUBBLE UI + TIME-OF-DAY BACKGROUNDS
+   Glossy 3D bubble cards & buttons over calm routine-themed
+   sky gradients (no floating background bubbles).
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+    /* Default Sky & Cream Surfaces */
+    --ds-sky-top: #C7EAFF;
+    --ds-sky-mid: #E6F6FF;
+    --ds-cream-bottom: #FFFBF0;
+    --ds-card-bg: #FFFEFA;
+
+    /* Warm Honey / Amber Primary Accents */
+    --ds-honey: #FBBF36;
+    --ds-honey-light: #FFE07D;
+    --ds-honey-shadow: #D48C14;
+    --ds-caramel: #A85B0A;
+
+    /* Soft Complementary Accents */
+    --ds-sage: #4FB477;
+    --ds-sage-shadow: #338A55;
+    --ds-sage-soft: #EAF8F0;
+
+    --ds-teal-ink: #164E63;
+    --ds-text-dark: #3B3226;
+    --ds-text-muted: #7C705F;
+}
+
+html, body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ds-text-dark);
+    background-color: var(--ds-cream-bottom);
+}
+
+/* =========================================================
+   TIME-OF-DAY ROUTINE BACKGROUNDS (Soft clouds, no bubbles)
+   ========================================================= */
+.ds-sky-bg {
+    position: relative;
+    background:
+        radial-gradient(ellipse 34% 16% at 12% 10%, rgba(255, 255, 255, 0.82) 0%, transparent 70%),
+        radial-gradient(ellipse 28% 14% at 88% 14%, rgba(255, 255, 255, 0.78) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 18% at 52% 24%, rgba(255, 255, 255, 0.5) 0%, transparent 70%),
+        linear-gradient(180deg, var(--ds-sky-top) 0%, var(--ds-sky-mid) 45%, var(--ds-cream-bottom) 100%);
+    overflow-x: hidden;
+}
+
+.ds-theme-morning {
+    background:
+        radial-gradient(circle at 86% 12%, rgba(255, 232, 145, 0.55) 0%, transparent 28%),
+        radial-gradient(ellipse 36% 16% at 14% 14%, rgba(255, 255, 255, 0.82) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 14% at 72% 26%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+        linear-gradient(180deg, #CFEEFF 0%, #FFF6DC 55%, #FFFBF0 100%);
+}
+
+.ds-theme-afternoon {
+    background:
+        radial-gradient(circle at 50% 6%, rgba(255, 248, 200, 0.45) 0%, transparent 32%),
+        radial-gradient(ellipse 34% 15% at 16% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 14% at 84% 16%, rgba(255, 255, 255, 0.82) 0%, transparent 70%),
+        linear-gradient(180deg, #B8E4FF 0%, #E5F6FF 55%, #FFFBF0 100%);
+}
+
+.ds-theme-evening {
+    background:
+        radial-gradient(circle at 18% 12%, rgba(255, 198, 155, 0.5) 0%, transparent 32%),
+        radial-gradient(ellipse 36% 15% at 80% 16%, rgba(255, 242, 230, 0.72) 0%, transparent 70%),
+        radial-gradient(ellipse 32% 14% at 46% 28%, rgba(255, 235, 218, 0.52) 0%, transparent 70%),
+        linear-gradient(180deg, #FFD8C2 0%, #FFEFE4 52%, #FFFBF0 100%);
+}
+
+.ds-theme-night {
+    background:
+        radial-gradient(circle at 82% 12%, rgba(255, 248, 214, 0.65) 0%, transparent 18%),
+        radial-gradient(ellipse 38% 16% at 18% 16%, rgba(255, 255, 255, 0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 32% 14% at 64% 26%, rgba(255, 255, 255, 0.25) 0%, transparent 70%),
+        linear-gradient(180deg, #CEC3F5 0%, #EAE5FC 54%, #FFFBF0 100%);
+}
+
+/* =========================================================
+   SHARED GLOSSY BUBBLE COMPONENTS
+   ========================================================= */
+
+.ds-heading {
+    color: var(--ds-text-dark);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.ds-subtext {
+    color: var(--ds-text-muted);
+    font-weight: 700;
+}
+
+/* Glossy Top Pill Badge */
+.ds-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 26px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--ds-honey-light) 0%, var(--ds-honey) 100%);
+    color: var(--ds-text-dark);
+    font-weight: 900;
+    font-size: 1.05rem;
+    border: 3px solid #FFFFFF;
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.78),
+        0 5px 0 var(--ds-honey-shadow),
+        0 10px 20px rgba(168, 91, 10, 0.18);
+}
+
+.ds-pill::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 16px;
+    right: 16px;
+    height: 38%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent);
+    pointer-events: none;
+}
+
+/* Soft Bubble Subtitle Pill */
+.ds-bubble-subtext {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ds-text-muted);
+    font-weight: 800;
+    padding: 7px 22px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(130, 108, 66, 0.08);
+}
+
+/* Plump Glossy Bubble Card */
+.ds-card {
+    position: relative;
+    border-radius: 38px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EB 100%);
+    border: 4px solid #FFFFFF;
+    box-shadow:
+        inset 0 8px 14px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 14px rgba(243, 214, 150, 0.25),
+        0 9px 0 #F0DDB0,
+        0 16px 28px rgba(130, 108, 66, 0.15);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.22s ease;
+}
+
+.ds-card::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 26px;
+    right: 26px;
+    height: 24px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.ds-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow:
+        inset 0 8px 14px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 14px rgba(243, 214, 150, 0.3),
+        0 13px 0 #F0DDB0,
+        0 22px 34px rgba(130, 108, 66, 0.18);
+}
+
+/* Primary 3D Bubble Honey Button */
+.btn-ds-honey {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(180deg, var(--ds-honey-light) 0%, var(--ds-honey) 100%);
+    color: var(--ds-text-dark) !important;
+    font-weight: 900;
+    border: 3px solid #FFFFFF;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.78),
+        0 5px 0 var(--ds-honey-shadow),
+        0 10px 20px rgba(168, 91, 10, 0.2);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.18s ease;
+}
+
+.btn-ds-honey::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 16px;
+    right: 16px;
+    height: 38%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent);
+    pointer-events: none;
+}
+
+.btn-ds-honey:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.8),
+        0 7px 0 var(--ds-honey-shadow),
+        0 14px 24px rgba(168, 91, 10, 0.24);
+}
+
+.btn-ds-honey:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 2px 0 var(--ds-honey-shadow);
+}
+
+/* Success 3D Bubble Sage Button */
+.btn-ds-sage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #6FD497 0%, var(--ds-sage) 100%);
+    color: #FFFFFF !important;
+    font-weight: 900;
+    border: 3px solid #FFFFFF;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.45),
+        0 5px 0 var(--ds-sage-shadow),
+        0 10px 20px rgba(51, 138, 85, 0.2);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.18s ease;
+}
+
+.btn-ds-sage:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.btn-ds-sage:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 2px 0 var(--ds-sage-shadow);
+}
+
+/* Soft Glossy Cream Back Button */
+.btn-ds-cream {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF7E2 100%);
+    color: var(--ds-text-dark) !important;
+    font-weight: 800;
+    border: 3px solid #FFFFFF;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.9),
+        0 5px 0 #E5CFA0,
+        0 10px 18px rgba(130, 108, 66, 0.14);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-ds-cream:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.btn-ds-cream:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 2px 0 #E5CFA0;
+}

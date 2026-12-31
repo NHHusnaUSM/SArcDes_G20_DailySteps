@@ -1,0 +1,330 @@
+/* =========================================
+   TARGET SLOTS
+========================================= */
+
+.target-slot {
+    position: relative;
+    min-height: 118px;
+    border-radius: 26px;
+    background-color: var(--ds-card-bg);
+    border: 3px dashed #EBD9AC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px 12px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.target-slot.is-current {
+    border-color: var(--ds-honey);
+    background-color: #FFFBF0;
+    box-shadow: 0 0 0 5px rgba(251, 191, 54, 0.22);
+    transform: scale(1.03);
+}
+
+.target-slot.is-filled {
+    border-style: solid;
+    border-color: var(--ds-sage);
+    background-color: var(--ds-sage-soft);
+    box-shadow: 0 6px 16px rgba(79, 180, 119, 0.16);
+}
+
+.slot-number {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #EAD8AC;
+    color: var(--ds-text-dark);
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FFFFFF;
+}
+
+.target-slot.is-current .slot-number {
+    background: linear-gradient(
+        180deg,
+        var(--ds-honey-light),
+        var(--ds-honey)
+    );
+}
+
+.target-slot.is-filled .slot-number {
+    background: var(--ds-sage);
+    color: #FFFFFF;
+}
+
+.slot-placeholder {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #E0CCA0;
+}
+
+.slot-filled-text {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ds-text-dark);
+    text-align: center;
+    line-height: 1.25;
+}
+
+.slot-check-icon {
+    font-size: 1.35rem;
+    color: var(--ds-sage);
+    margin-bottom: 4px;
+}
+
+
+/* =========================================
+   PROMPT BUBBLE
+========================================= */
+
+.prompt-bubble {
+    background-color: var(--ds-card-bg);
+    color: var(--ds-text-dark);
+    border: 3px solid #FFE49E;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 11px 26px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(130, 108, 66, 0.1);
+}
+
+.prompt-bubble.is-gentle-retry {
+    background-color: #FFF6E0;
+    border-color: #F2C14E;
+}
+
+.prompt-bubble.is-yay {
+    background-color: var(--ds-sage-soft);
+    border-color: var(--ds-sage);
+}
+
+
+/* =========================================
+   SOUND BUTTONS
+========================================= */
+
+.assessment-sound-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    background: linear-gradient(
+        180deg,
+        #EBF8FF 0%,
+        #BFE7FF 100%
+    );
+    color: var(--ds-teal-ink, #164E63);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    box-shadow:
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
+        0 3px 0 #82C2E6,
+        0 5px 10px rgba(70, 140, 190, 0.16);
+
+    transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease;
+}
+
+.assessment-sound-btn-sm {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    border-width: 2px;
+    margin-left: 4px;
+}
+
+.choice-sound-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+}
+
+.assessment-sound-btn:hover {
+    transform: scale(1.1);
+}
+
+.assessment-sound-btn:active {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 2px 0 #82C2E6;
+}
+
+
+/* =========================================
+   CHOICE CARDS
+========================================= */
+
+.assessment-choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 18px;
+    border-radius: 30px;
+    border: 3px solid #FFF0CC;
+    background-color: var(--ds-card-bg);
+    color: var(--ds-text-dark);
+
+    box-shadow:
+        0 8px 0 #F0DFB5,
+        0 14px 24px rgba(130, 108, 66, 0.12);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.2s ease;
+}
+
+.assessment-choice-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--ds-honey);
+}
+
+.assessment-choice-card:active {
+    transform: translateY(3px) scale(0.98);
+    box-shadow: 0 3px 0 #F0DFB5;
+}
+
+.assessment-choice-card.is-wobble {
+    border-color: #F2C14E;
+    background-color: #FFFBF0;
+    animation: gentleWobble 0.45s ease;
+}
+
+.choice-col.is-picked {
+    display: none;
+}
+
+.choice-stage {
+    width: 145px;
+    height: 145px;
+    border-radius: 24px;
+    background: linear-gradient(
+        180deg,
+        #F0F9FF,
+        #FFF9E6
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.choice-lottie {
+    width: 125px;
+    height: 125px;
+    pointer-events: none;
+}
+
+.choice-img {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.choice-text {
+    font-size: 1.08rem;
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes gentleWobble {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    75% {
+        transform: translateX(8px);
+    }
+}
+
+.trophy-bounce {
+    font-size: 4.5rem;
+    line-height: 1;
+    animation: bounceTrophy 1.8s ease-in-out infinite;
+}
+
+@keyframes bounceTrophy {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.08);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 575.98px) {
+    .target-slot {
+        min-height: 105px;
+        padding: 16px 8px 10px;
+    }
+
+    .prompt-bubble {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+    }
+
+    .choice-stage {
+        width: 125px;
+        height: 125px;
+    }
+
+    .choice-lottie {
+        width: 110px;
+        height: 110px;
+    }
+
+    .choice-img {
+        max-width: 105px;
+        max-height: 105px;
+    }
+
+    .choice-text {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .target-slot,
+    .assessment-sound-btn,
+    .assessment-choice-card {
+        transition: none;
+    }
+
+    .trophy-bounce,
+    .assessment-choice-card.is-wobble {
+        animation: none;
+    }
+}

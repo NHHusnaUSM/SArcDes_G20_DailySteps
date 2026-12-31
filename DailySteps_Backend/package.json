@@ -1,16 +1,26 @@
 {
-  "name": "dailysteps_backend",
+  "name": "dailysteps-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "DailySteps Modular Backend API",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "dailysteps",
+    "backend",
+    "express",
+    "api"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.3.0"
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0"
   }
 }

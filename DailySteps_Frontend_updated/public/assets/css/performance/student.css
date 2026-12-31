@@ -1,0 +1,359 @@
+/* =========================================
+   MY STUDENTS (DAILYSTEPS LIGHT THEME)
+========================================= */
+
+.ds-performance-page {
+    background: transparent;
+}
+
+.ds-performance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.ds-performance-label {
+    display: inline-block;
+    background: linear-gradient(180deg, #FFF9EB, #FFEFCA);
+    color: var(--ds-caramel, #9A6B2F);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(130, 108, 66, 0.08);
+}
+
+.ds-performance-title {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 2.1rem;
+    font-weight: 900;
+    margin: 12px 0 6px;
+}
+
+.ds-performance-subtitle {
+    color: var(--ds-text-muted, #6E6252);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.ds-student-count {
+    position: relative;
+    background: linear-gradient(180deg, #EBF8FF 0%, #D4EEFF 100%);
+    color: var(--ds-teal-ink, #164E63);
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(70, 140, 190, 0.12);
+}
+
+.ds-student-count i {
+    margin-right: 7px;
+}
+
+/* Summary Card */
+
+.ds-student-summary {
+    display: flex;
+    gap: 16px;
+}
+
+.ds-summary-card {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+    border: 2px solid #FFFFFF;
+    border-radius: 24px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 240px;
+    box-shadow: 0 4px 14px rgba(130, 108, 66, 0.08);
+}
+
+.ds-summary-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FFE8A3 0%, #FBBF36 100%);
+    color: var(--ds-text-dark, #3B3226);
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    box-shadow: 0 3px 8px rgba(217, 155, 30, 0.18);
+}
+
+.ds-summary-card h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.ds-summary-card p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 2px 0 0;
+}
+
+/* Main Section Container */
+
+.ds-student-section {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFA 100%);
+    padding: 28px;
+    border-radius: 28px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 20px rgba(130, 108, 66, 0.07);
+}
+
+.ds-student-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ds-student-section-header h2 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+.ds-student-section-header p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Search Pill */
+
+.ds-student-search {
+    position: relative;
+    width: 280px;
+}
+
+.ds-student-search i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ds-caramel, #9A6B2F);
+    font-size: 0.95rem;
+}
+
+.ds-student-search input {
+    width: 100%;
+    background: #FFFDF9;
+    border: 2px solid #F0E6CE;
+    border-radius: 999px;
+    padding: 11px 16px 11px 42px;
+    outline: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ds-text-dark, #3B3226);
+    transition: all 0.2s ease;
+}
+
+.ds-student-search input:focus {
+    border-color: var(--ds-honey, #FBBF36);
+    box-shadow: 0 0 0 4px rgba(251, 191, 54, 0.16);
+}
+
+/* Student Cards */
+
+.ds-student-card {
+    position: relative;
+    display: block;
+    padding: 22px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5FBFF 100%);
+    border: 1.5px solid #E3F0F8;
+    border-radius: 24px;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(70, 140, 190, 0.08);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ds-student-card:hover {
+    transform: translateY(-3px);
+    border-color: #B6DBF0;
+    box-shadow: 0 8px 20px rgba(70, 140, 190, 0.14);
+}
+
+.ds-student-card:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(70, 140, 190, 0.1);
+}
+
+.ds-student-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.ds-student-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #6FD497 0%, #48B579 100%);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(53, 143, 94, 0.2);
+}
+
+.ds-student-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.ds-student-info h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 1.05rem;
+    font-weight: 900;
+    margin: 0 0 3px;
+}
+
+.ds-student-info p {
+    color: var(--ds-text-muted, #7A6E5D);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ds-student-arrow {
+    color: var(--ds-teal-ink, #164E63);
+    background: #EBF5FC;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Progress Bar */
+
+.ds-student-progress {
+    margin-top: 20px;
+}
+
+.ds-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ds-text-muted, #7A6E5D);
+    margin-bottom: 8px;
+}
+
+.ds-progress-heading strong {
+    color: var(--ds-text-dark, #3B3226);
+    font-weight: 900;
+}
+
+.ds-progress-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #EDF3F7;
+}
+
+.ds-progress-bar .progress-bar {
+    background: linear-gradient(90deg, #6FD497, #FBBF36);
+    border-radius: 999px;
+}
+
+/* Card Footer */
+
+.ds-student-card-footer {
+    border-top: 1.5px dashed #DCEAF2;
+    margin-top: 18px;
+    padding-top: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--ds-text-dark, #3B3226);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.ds-student-card-footer i {
+    margin-right: 4px;
+    color: var(--ds-honey-shadow, #D99B1E);
+}
+
+/* Empty State */
+
+.ds-empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    color: var(--ds-text-muted, #7A6E5D);
+}
+
+.ds-empty-state > i {
+    font-size: 3rem;
+    color: #E5BC5E;
+}
+
+.ds-empty-state h3 {
+    color: var(--ds-text-dark, #3B3226);
+    font-weight: 900;
+    font-size: 1.25rem;
+    margin-top: 14px;
+}
+
+.ds-empty-state p {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .ds-performance-header,
+    .ds-student-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ds-student-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .ds-performance-title {
+        font-size: 1.7rem;
+    }
+
+    .ds-student-section {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .ds-student-count {
+        align-self: flex-start;
+    }
+}
