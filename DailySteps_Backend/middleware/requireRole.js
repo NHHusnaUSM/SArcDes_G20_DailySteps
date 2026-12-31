@@ -49,3 +49,5 @@ function requireRole(requiredRole) {
 }
 
 module.exports = requireRole;
+
+module.exports = requireRole;
