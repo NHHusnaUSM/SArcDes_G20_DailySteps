@@ -1,0 +1,219 @@
+[
+  {
+    "id": "brush-teeth",
+    "title": "Brush Teeth",
+    "periods": ["morning"],
+    "quizId": "brush-teeth-sequence",
+    "objects": [
+      {
+        "id": "toothbrush",
+        "name": "Toothbrush",
+        "purpose": "A toothbrush cleans your teeth.",
+        "alt": "A blue toothbrush with soft white bristles.",
+        "narration": "This is a toothbrush."
+      },
+      {
+        "id": "toothpaste",
+        "name": "Toothpaste",
+        "purpose": "Toothpaste helps your toothbrush clean your teeth.",
+        "alt": "A tube of toothpaste with a small white cap.",
+        "narration": "This is toothpaste."
+      },
+      {
+        "id": "cup",
+        "name": "Cup of water",
+        "purpose": "The cup holds water for rinsing.",
+        "alt": "A clear cup with water inside.",
+        "narration": "This is a cup of water."
+      }
+    ],
+    "steps": [
+      {
+        "id": "dc710b",
+        "instruction": "Pick up your toothbrush.",
+        "alt": "A hand lifts a clean toothbrush from its holder."
+      },
+      {
+        "id": "a841cf",
+        "instruction": "Put a little toothpaste on your toothbrush.",
+        "alt": "A small dab of toothpaste goes onto the bristles."
+      },
+      {
+        "id": "f935aa",
+        "instruction": "Brush your teeth gently.",
+        "alt": "A child brushes their teeth with the blue toothbrush."
+      },
+      {
+        "id": "b69d01",
+        "instruction": "Rinse your mouth with water from the cup.",
+        "alt": "A child rinses their mouth at the sink, cup in hand."
+      },
+      {
+        "id": "e21b8f",
+        "instruction": "Rinse your toothbrush and put it away.",
+        "alt": "A child puts the rinsed toothbrush back in its holder."
+      }
+    ]
+  },
+  {
+    "id": "wash-hands",
+    "title": "Wash Hands",
+    "periods": ["afternoon"],
+    "quizId": "wash-hands-sequence",
+    "objects": [
+      {
+        "id": "tap",
+        "name": "Tap",
+        "purpose": "A tap gives you water to wash with.",
+        "alt": "A silver tap above a sink.",
+        "narration": "This is a tap."
+      },
+      {
+        "id": "soap",
+        "name": "Soap",
+        "purpose": "Soap helps clean your hands.",
+        "alt": "A bottle of liquid soap with a pump.",
+        "narration": "This is soap."
+      },
+      {
+        "id": "towel",
+        "name": "Towel",
+        "purpose": "A towel dries your hands.",
+        "alt": "A yellow hand towel hanging on a hook.",
+        "narration": "This is a towel."
+      }
+    ],
+    "steps": [
+      {
+        "id": "ce409a",
+        "instruction": "Wet your hands under the tap.",
+        "alt": "Water flows from the tap onto two hands."
+      },
+      {
+        "id": "f72aad",
+        "instruction": "Put soap on your hands.",
+        "alt": "A pump puts a drop of soap on a wet palm."
+      },
+      {
+        "id": "b11e73",
+        "instruction": "Rub your hands and between your fingers.",
+        "alt": "Two hands rub together with bubbles between the fingers."
+      },
+      {
+        "id": "e521bd",
+        "instruction": "Rinse off the soap.",
+        "alt": "Water washes soap bubbles off the hands into the sink."
+      },
+      {
+        "id": "aa48fb",
+        "instruction": "Dry your hands with a towel.",
+        "alt": "A child dries both hands with the yellow towel."
+      }
+    ]
+  },
+  {
+    "id": "water-plants",
+    "title": "Water Plants",
+    "periods": ["evening"],
+    "quizId": "water-plants-sequence",
+    "objects": [
+      {
+        "id": "watering-can",
+        "name": "Watering can",
+        "purpose": "A watering can helps you pour water on the soil.",
+        "alt": "A small red watering can with a handle and a long spout.",
+        "narration": "This is a watering can."
+      },
+      {
+        "id": "plant",
+        "name": "Plant",
+        "purpose": "A plant needs water to grow.",
+        "alt": "A green plant growing in a pot of soil.",
+        "narration": "This is a plant."
+      }
+    ],
+    "steps": [
+      {
+        "id": "f67a3c",
+        "instruction": "Pick up the empty watering can.",
+        "alt": "A child lifts an empty red watering can from a shelf."
+      },
+      {
+        "id": "b581ef",
+        "instruction": "Put a little water in the can.",
+        "alt": "Water runs from a tap into the watering can."
+      },
+      {
+        "id": "df61a8",
+        "instruction": "Carry the can to the plant.",
+        "alt": "A child carries the can of water towards a potted plant."
+      },
+      {
+        "id": "a47dc5",
+        "instruction": "Pour the water slowly onto the soil.",
+        "alt": "Water flows from the spout onto the soil around the plant."
+      },
+      {
+        "id": "cbe324",
+        "instruction": "Put the watering can back on the shelf.",
+        "alt": "A child sets the can on the shelf beside the freshly watered plant."
+      }
+    ]
+  },
+  {
+    "id": "prepare-for-bed",
+    "title": "Prepare for Bed",
+    "periods": ["night"],
+    "quizId": "prepare-for-bed-sequence",
+    "objects": [
+      {
+        "id": "pyjamas",
+        "name": "Pyjamas",
+        "purpose": "Pyjamas are clothes for sleeping.",
+        "alt": "A matching pyjama top and trousers with stars on them.",
+        "narration": "These are pyjamas."
+      },
+      {
+        "id": "blanket",
+        "name": "Blanket",
+        "purpose": "A blanket keeps you warm.",
+        "alt": "A soft green blanket spread across a bed.",
+        "narration": "This is a blanket."
+      },
+      {
+        "id": "pillow",
+        "name": "Pillow",
+        "purpose": "A pillow supports your head.",
+        "alt": "A white pillow at the top of a bed.",
+        "narration": "This is a pillow."
+      }
+    ],
+    "steps": [
+      {
+        "id": "bd5f21",
+        "instruction": "Pick up your pyjamas.",
+        "alt": "A child picks up folded pyjamas with stars on them."
+      },
+      {
+        "id": "ebe816",
+        "instruction": "Put on your pyjamas.",
+        "alt": "A child fastens the buttons on their pyjama top."
+      },
+      {
+        "id": "ab9754",
+        "instruction": "Pull the blanket back.",
+        "alt": "A child in pyjamas folds back the green blanket to get into bed."
+      },
+      {
+        "id": "dfa041",
+        "instruction": "Lie down with your head on the pillow.",
+        "alt": "A child rests on the white pillow with the blanket at their feet."
+      },
+      {
+        "id": "c10bb6",
+        "instruction": "Pull the blanket up to your chest.",
+        "alt": "A child lies in bed with the green blanket up to their chest."
+      }
+    ]
+  }
+]
