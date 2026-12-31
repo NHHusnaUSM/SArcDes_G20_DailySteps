@@ -4,7 +4,7 @@
 @section('title', 'Assessment')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/activity/assessment.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/activity/assessment.css') }}">
 @endpush
 
 @section('content')
@@ -48,7 +48,7 @@
 
         @if (!empty($steps))
 
-            {{-- 1. Target Slots --}}
+            {{-- Target Slots --}}
             <div class="mx-auto mb-4" style="max-width: 720px;">
 
                 <div class="row g-3 justify-content-center">
@@ -78,7 +78,7 @@
 
             </div>
 
-            {{-- 2. Prompt Bubble --}}
+            {{-- Prompt Bubble --}}
             <div class="text-center mb-4">
 
                 <div class="prompt-bubble d-inline-flex align-items-center gap-2"
@@ -104,19 +104,18 @@
 
             </div>
 
-            {{-- 3. Choice Cards --}}
+            {{-- Choice Cards --}}
             <div class="row g-3 g-md-4 justify-content-center mb-4"
                  id="choicesGrid">
 
                 @foreach ($steps as $step)
 
                     @php
-
                         $stepNumber = $step['step'] ?? 1;
 
                         $stepAudio = $step['audio'] ?? (
                             'audio/steps/' .
-                            $selectedObject['id'] .
+                            ($selectedObject['id'] ?? '') .
                             '_step' .
                             $stepNumber .
                             '.mp3'
@@ -126,6 +125,15 @@
                             'assets/' . ltrim($stepAudio, '/')
                         );
 
+                        $animation = $step['animation'] ?? null;
+
+                        $animationPath = null;
+
+                        if (!empty($animation)) {
+                            $animationPath = str_starts_with($animation, 'assets/')
+                                ? $animation
+                                : 'assets/lottie/objects/' . ltrim($animation, '/');
+                        }
                     @endphp
 
                     <div class="col-12 col-sm-6 col-md-4 choice-col"
@@ -152,10 +160,10 @@
 
                                 <div class="choice-stage mb-3">
 
-                                    @if (!empty($step['animation']))
+                                    @if (!empty($animationPath))
 
                                         <dotlottie-player
-                                            src="{{ asset('assets/lottie/objects/' . $step['animation']) }}"
+                                            src="{{ asset($animationPath) }}"
                                             background="transparent"
                                             speed="1"
                                             class="choice-lottie"
@@ -165,10 +173,9 @@
 
                                     @else
 
-                                        <img
-                                            src="{{ asset('assets/images/usage/brushing/' . $step['image']) }}"
-                                            alt="{{ $step['instruction'] ?? 'Assessment step' }}"
-                                            class="img-fluid choice-img">
+                                        <div class="choice-img-placeholder">
+                                            <span aria-hidden="true">⭐</span>
+                                        </div>
 
                                     @endif
 
@@ -188,7 +195,7 @@
 
             </div>
 
-            {{-- 4. Completion Card --}}
+            {{-- Completion Card --}}
             <div class="card ds-card d-none mx-auto mb-4 text-center"
                  id="resultCard"
                  style="max-width: 560px;">
@@ -208,7 +215,6 @@
                         <strong>{{ $selectedObject['name'] ?? 'this object' }}</strong>!
                     </p>
 
-                    {{-- Assessment Saving Status --}}
                     <p id="assessmentSaveStatus"
                        class="small text-muted mb-3"
                        role="status"
@@ -218,7 +224,6 @@
 
                     <div class="d-flex flex-wrap justify-content-center gap-3">
 
-                        {{-- Restart Assessment --}}
                         <button type="button"
                                 class="btn-ds-cream px-4 py-2"
                                 id="restartButton">
@@ -228,7 +233,6 @@
 
                         </button>
 
-                        {{-- Back to Dashboard --}}
                         <a href="{{ route('activity.dashboard') }}"
                            class="btn-ds-honey px-5 py-3 fs-5">
 
@@ -245,7 +249,6 @@
 
         @else
 
-            {{-- No Assessment Steps --}}
             <div class="text-center">
 
                 <p class="ds-subtext">
@@ -271,13 +274,11 @@
 
 @push('scripts')
 
-    {{-- Lottie Player --}}
-    <script
-        src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
-        type="module">
-    </script>
+<script
+    src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+    type="module">
+</script>
 
-    {{-- Assessment JavaScript --}}
-    <script src="{{ asset('assets/js/activity/assessment.js') }}"></script>
+<script src="{{ asset('assets/js/activity/assessment.js') }}"></script>
 
 @endpush

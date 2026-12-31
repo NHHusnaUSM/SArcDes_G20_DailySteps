@@ -5,12 +5,13 @@ namespace App\Modules\Activity\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Client\ConnectionException;
 
 class ActivityController extends Controller
 {
     /**
-     * Display the Activity Dashboard.
+     * Display Activity Dashboard.
      */
     public function dashboard()
     {
@@ -18,7 +19,321 @@ class ActivityController extends Controller
     }
 
     /**
-     * Display Daily Routines according to the selected period.
+     * Get authenticated learner's API token.
+     */
+    private function getApiToken()
+    {
+        $token = session()->get('api_token');
+
+        if (!$token) {
+            abort(401, 'Your session has expired. Please log in again.');
+        }
+
+        return $token;
+    }
+
+    /**
+     * Get Learning API base URL.
+     */
+    private function getApiUrl()
+    {
+        return rtrim(config('services.dailysteps.api_url'), '/');
+    }
+
+    /**
+     * Get the first available value from possible API field names.
+     */
+    private function getField(array $data, array $keys, $default = null)
+    {
+        foreach ($keys as $key) {
+            if (array_key_exists($key, $data) && $data[$key] !== null) {
+                return $data[$key];
+            }
+        }
+
+        return $default;
+    }
+
+    /**
+     * Normalise Lottie animation paths for Objects,
+     * Object Usage and Assessment.
+     *
+     * Public files:
+     * public/assets/lottie/objects/morning/...
+     */
+    private function normaliseAnimationPath($path)
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        $path = ltrim($path, '/');
+
+        // Already contains the complete public asset path.
+        if (str_starts_with($path, 'assets/lottie/objects/')) {
+            return $path;
+        }
+
+        // Contains assets/lottie but is missing objects/.
+        if (str_starts_with($path, 'assets/lottie/')) {
+            return 'assets/lottie/objects/' .
+                substr($path, strlen('assets/lottie/'));
+        }
+
+        // Contains objects/ already.
+        if (str_starts_with($path, 'objects/')) {
+            return 'assets/lottie/' . $path;
+        }
+
+        // Database stores only the daypart and filename.
+        return 'assets/lottie/objects/' . $path;
+    }
+
+    /**
+     * Normalise Lottie animation paths for Routines.
+     *
+     * Public files:
+     * public/assets/lottie/routines/morning/...
+     */
+    private function normaliseRoutineAnimationPath($path)
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        $path = ltrim($path, '/');
+
+        // Already contains the complete public asset path.
+        if (str_starts_with($path, 'assets/lottie/routines/')) {
+            return $path;
+        }
+
+        // Contains assets/lottie but is missing routines/.
+        if (str_starts_with($path, 'assets/lottie/')) {
+            return 'assets/lottie/routines/' .
+                substr($path, strlen('assets/lottie/'));
+        }
+
+        // Contains routines/ already.
+        if (str_starts_with($path, 'routines/')) {
+            return 'assets/lottie/' . $path;
+        }
+
+        // Database stores only the daypart and filename.
+        return 'assets/lottie/routines/' . $path;
+    }
+
+    /**
+     * Normalise audio paths.
+     */
+    private function normaliseAudioPath($path)
+    {
+        if (empty($path)) {
+            return '';
+        }
+
+        return ltrim($path, '/');
+    }
+
+    /**
+     * Normalise routine data for Laravel Blade views.
+     */
+    private function normaliseRoutine(array $routine)
+    {
+        $routineId = $this->getField(
+            $routine,
+            ['id', 'routine_id']
+        );
+
+        $routineName = $this->getField(
+            $routine,
+            ['name', 'routine_name']
+        );
+
+        $routineIcon = $this->getField(
+            $routine,
+            ['icon', 'routine_icon'],
+            '⭐'
+        );
+
+        $daypartName = $this->getField(
+            $routine,
+            ['daypart_name', 'daypart', 'period'],
+            ''
+        );
+
+        $animation = $this->getField(
+            $routine,
+            ['animation', 'animation_path'],
+            ''
+        );
+
+        $audio = $this->getField(
+            $routine,
+            ['audio', 'audio_path'],
+            ''
+        );
+
+        // Routines use their own Lottie directory.
+        $animationPath = $this->normaliseRoutineAnimationPath($animation);
+        $audioPath = $this->normaliseAudioPath($audio);
+
+        return array_merge($routine, [
+            'id' => $routineId,
+            'routine_id' => $routineId,
+            'name' => $routineName ?? 'Daily Routine',
+            'routine_name' => $routineName ?? 'Daily Routine',
+            'icon' => $routineIcon,
+            'description' => $this->getField(
+                $routine,
+                ['description', 'routine_description'],
+                ''
+            ),
+            'daypart_name' => $daypartName,
+            'animation' => $animationPath,
+            'animation_path' => $animationPath,
+            'audio' => $audioPath,
+            'audio_path' => $audioPath,
+        ]);
+    }
+
+    /**
+     * Normalise object data for Laravel Blade views.
+     */
+    private function normaliseObject(array $object)
+    {
+        $objectId = $this->getField(
+            $object,
+            ['id', 'object_id']
+        );
+
+        $objectName = $this->getField(
+            $object,
+            ['name', 'object_name']
+        );
+
+        $animation = $this->getField(
+            $object,
+            ['animation', 'animation_path'],
+            ''
+        );
+
+        $audio = $this->getField(
+            $object,
+            ['audio', 'audio_path'],
+            ''
+        );
+
+        // Objects retain the original Lottie path handling.
+        $animationPath = $this->normaliseAnimationPath($animation);
+        $audioPath = $this->normaliseAudioPath($audio);
+
+        return array_merge($object, [
+            'id' => $objectId,
+            'name' => $objectName ?? 'Learning Object',
+            'description' => $this->getField(
+                $object,
+                ['description', 'object_description'],
+                ''
+            ),
+            'animation' => $animationPath,
+            'animation_path' => $animationPath,
+            'audio' => $audioPath,
+            'audio_path' => $audioPath,
+        ]);
+    }
+
+    
+    /**
+     * Normalise object usage and assessment step data.
+     */
+    private function normaliseStep(array $step)
+    {
+        $stepNumber = $this->getField(
+            $step,
+            ['step', 'step_number'],
+            1
+        );
+
+        $instruction = $this->getField(
+            $step,
+            ['instruction'],
+            ''
+        );
+
+        $animation = $this->getField(
+            $step,
+            ['animation', 'animation_path'],
+            ''
+        );
+
+        $audio = $this->getField(
+            $step,
+            ['audio', 'audio_path'],
+            ''
+        );
+
+        $animationPath = $this->normaliseAnimationPath($animation);
+        $audioPath = $this->normaliseAudioPath($audio);
+
+        return array_merge($step, [
+            'step' => (int) $stepNumber,
+            'step_number' => (int) $stepNumber,
+            'instruction' => $instruction,
+            'animation' => $animationPath,
+            'animation_path' => $animationPath,
+            'audio' => $audioPath,
+            'audio_path' => $audioPath,
+        ]);
+    }
+
+
+    /**
+     * Send GET request to Learning API.
+     */
+    private function learningApiGet($endpoint)
+    {
+        try {
+            $response = Http::acceptJson()
+                ->withToken($this->getApiToken())
+                ->timeout(15)
+                ->get(
+                    $this->getApiUrl() . '/learning/' . ltrim($endpoint, '/')
+                );
+
+            if ($response->status() === 401) {
+                abort(401, 'Your session has expired. Please log in again.');
+            }
+
+            if (!$response->successful()) {
+                abort(
+                    $response->status() === 404 ? 404 : 502,
+                    $response->json('message')
+                        ?? 'Unable to retrieve Learning data.'
+                );
+            }
+
+            $result = $response->json();
+
+            if (!($result['success'] ?? false)) {
+                abort(
+                    502,
+                    $result['message'] ?? 'Unable to retrieve Learning data.'
+                );
+            }
+
+            return $result['data'] ?? [];
+
+        } catch (ConnectionException $e) {
+            abort(
+                503,
+                'Unable to connect to the DailySteps backend. Please try again later.'
+            );
+        }
+    }
+
+    /**
+     * Display Daily Routines according to selected period.
      */
     public function actRoutines($period)
     {
@@ -32,22 +347,16 @@ class ActivityController extends Controller
         $period = strtolower($period);
 
         if (!in_array($period, $validPeriods)) {
-            abort(404);
+            abort(404, 'Invalid daypart selected.');
         }
 
-        $jsonPath = storage_path('app/dummy/daily_routines.json');
+        $dailyRoutines = $this->learningApiGet(
+            'dayparts/' . $period . '/routines'
+        );
 
-        if (!file_exists($jsonPath)) {
-            abort(500, 'Daily routines data file not found.');
-        }
-
-        $allRoutines = json_decode(file_get_contents($jsonPath), true);
-
-        if (!is_array($allRoutines)) {
-            abort(500, 'Unable to read daily routines data.');
-        }
-
-        $dailyRoutines = $allRoutines[$period] ?? [];
+        $dailyRoutines = array_map(function ($routine) {
+            return $this->normaliseRoutine($routine);
+        }, $dailyRoutines);
 
         return view('activity.routines.index', [
             'period' => $period,
@@ -56,90 +365,54 @@ class ActivityController extends Controller
     }
 
     /**
-     * Display objects for the selected daily routine.
+     * Display objects for a selected routine.
      */
     public function actObjects($id)
     {
-        $jsonPath = storage_path('app/dummy/daily_routines.json');
+        $selectedRoutine = $this->learningApiGet('routines/' . $id);
 
-        if (!file_exists($jsonPath)) {
-            abort(500, 'Daily routines data file not found.');
-        }
+        $objects = $this->learningApiGet(
+            'routines/' . $id . '/objects'
+        );
 
-        $allRoutines = json_decode(file_get_contents($jsonPath), true);
+        $selectedRoutine = $this->normaliseRoutine($selectedRoutine);
 
-        if (!is_array($allRoutines)) {
-            abort(500, 'Unable to read daily routines data.');
-        }
-
-        $selectedPeriod = null;
-        $selectedRoutine = null;
-
-        foreach ($allRoutines as $period => $routines) {
-            foreach ($routines as $routine) {
-                if ((int) $routine['id'] === (int) $id) {
-                    $selectedPeriod = $period;
-                    $selectedRoutine = $routine;
-                    break 2;
-                }
-            }
-        }
-
-        if (!$selectedRoutine) {
-            abort(404, 'Routine not found.');
-        }
-
-        $objects = $selectedRoutine['objects'] ?? [];
+        $objects = array_map(function ($object) {
+            return $this->normaliseObject($object);
+        }, $objects);
 
         return view('activity.object-recognition.index', [
-            'selectedPeriod' => $selectedPeriod,
+            'selectedPeriod' => $selectedRoutine['daypart_name'] ?? '',
             'selectedRoutine' => $selectedRoutine,
             'objects' => $objects
         ]);
     }
 
     /**
-     * Display the usage steps for a selected object.
+     * Display usage steps for a selected object.
      */
     public function actObjectUsage($id)
     {
-        $jsonPath = storage_path('app/dummy/daily_routines.json');
+        $selectedObject = $this->learningApiGet('objects/' . $id);
 
-        if (!file_exists($jsonPath)) {
-            abort(500, 'Daily routines data file not found.');
-        }
+        $selectedObject = $this->normaliseObject($selectedObject);
 
-        $allRoutines = json_decode(file_get_contents($jsonPath), true);
+        $steps = $this->learningApiGet(
+            'objects/' . $id . '/steps'
+        );
 
-        if (!is_array($allRoutines)) {
-            abort(500, 'Unable to read daily routines data.');
-        }
+        $steps = array_map(function ($step) {
+            return $this->normaliseStep($step);
+        }, $steps);
 
-        $selectedPeriod = null;
-        $selectedRoutine = null;
-        $selectedObject = null;
+        $selectedRoutine = $this->learningApiGet(
+            'routines/' . $selectedObject['routine_id']
+        );
 
-        foreach ($allRoutines as $period => $routines) {
-            foreach ($routines as $routine) {
-                foreach ($routine['objects'] ?? [] as $object) {
-                    if ((int) $object['id'] === (int) $id) {
-                        $selectedPeriod = $period;
-                        $selectedRoutine = $routine;
-                        $selectedObject = $object;
-                        break 3;
-                    }
-                }
-            }
-        }
-
-        if (!$selectedObject) {
-            abort(404, 'Object not found.');
-        }
-
-        $steps = $selectedObject['steps'] ?? [];
+        $selectedRoutine = $this->normaliseRoutine($selectedRoutine);
 
         return view('activity.object-usage.index', [
-            'selectedPeriod' => $selectedPeriod,
+            'selectedPeriod' => $selectedRoutine['daypart_name'] ?? '',
             'selectedRoutine' => $selectedRoutine,
             'selectedObject' => $selectedObject,
             'steps' => $steps
@@ -147,47 +420,30 @@ class ActivityController extends Controller
     }
 
     /**
-     * Display the assessment for a selected object.
+     * Display assessment for a selected object.
      */
     public function actAssessment($id)
     {
-        $jsonPath = storage_path('app/dummy/daily_routines.json');
+        $selectedObject = $this->learningApiGet('objects/' . $id);
 
-        if (!file_exists($jsonPath)) {
-            abort(500, 'Daily routines data file not found.');
-        }
+        $selectedObject = $this->normaliseObject($selectedObject);
 
-        $allRoutines = json_decode(file_get_contents($jsonPath), true);
+        $steps = $this->learningApiGet(
+            'objects/' . $id . '/steps'
+        );
 
-        if (!is_array($allRoutines)) {
-            abort(500, 'Unable to read daily routines data.');
-        }
+        $steps = array_map(function ($step) {
+            return $this->normaliseStep($step);
+        }, $steps);
 
-        $selectedPeriod = null;
-        $selectedRoutine = null;
-        $selectedObject = null;
+        $selectedRoutine = $this->learningApiGet(
+            'routines/' . $selectedObject['routine_id']
+        );
 
-        foreach ($allRoutines as $period => $routines) {
-            foreach ($routines as $routine) {
-                foreach ($routine['objects'] ?? [] as $object) {
-                    if ((int) $object['id'] === (int) $id) {
-                        $selectedPeriod = $period;
-                        $selectedRoutine = $routine;
-                        $selectedObject = $object;
-                        break 3;
-                    }
-                }
-            }
-        }
-
-        if (!$selectedObject) {
-            abort(404, 'Object not found.');
-        }
-
-        $steps = $selectedObject['steps'] ?? [];
+        $selectedRoutine = $this->normaliseRoutine($selectedRoutine);
 
         return view('activity.assessment.index', [
-            'selectedPeriod' => $selectedPeriod,
+            'selectedPeriod' => $selectedRoutine['daypart_name'] ?? '',
             'selectedRoutine' => $selectedRoutine,
             'selectedObject' => $selectedObject,
             'steps' => $steps
@@ -195,7 +451,7 @@ class ActivityController extends Controller
     }
 
     /**
-     * Submit a completed assessment to the Node.js API.
+     * Submit completed assessment to Node.js API.
      */
     public function storeAssessmentResult(Request $request)
     {
@@ -206,6 +462,13 @@ class ActivityController extends Controller
         */
 
         $learner = $request->session()->get('auth_user');
+
+        // TEMPORARY DEBUG LOG
+        Log::info('Assessment learner session check', [
+            'learner_id' => $learner['id'] ?? null,
+            'role' => $learner['role'] ?? null,
+            'has_token' => $request->session()->has('api_token')
+        ]);
 
         if (
             !$learner ||
@@ -259,14 +522,11 @@ class ActivityController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 4. Prepare Node.js API Request
+        | 4. Prepare API Request
         |--------------------------------------------------------------------------
         */
 
-        $apiUrl = rtrim(
-            config('services.dailysteps.api_url'),
-            '/'
-        );
+        $apiUrl = $this->getApiUrl();
 
         $payload = [
             'routine_id' => (int) $validated['routine_id'],
@@ -280,7 +540,7 @@ class ActivityController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 5. Submit Assessment to Node.js Backend
+        | 5. Submit Assessment
         |--------------------------------------------------------------------------
         */
 
@@ -292,12 +552,6 @@ class ActivityController extends Controller
                     $apiUrl . '/assessment/submit',
                     $payload
                 );
-
-            /*
-            |--------------------------------------------------------------------------
-            | 6. Handle Node.js API Errors
-            |--------------------------------------------------------------------------
-            */
 
             if (!$response->successful()) {
 
@@ -317,7 +571,7 @@ class ActivityController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 7. Retrieve Saved Assessment Result
+            | 6. Retrieve Assessment Result
             |--------------------------------------------------------------------------
             */
 
@@ -330,7 +584,7 @@ class ActivityController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 8. Return Successful Response
+            | 7. Return Successful Response
             |--------------------------------------------------------------------------
             */
 

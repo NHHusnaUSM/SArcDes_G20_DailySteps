@@ -49,14 +49,19 @@
 
                         {{-- Routine Card --}}
                         <a
-                            href="{{ route('activity.objects', ['id' => $routine['id']]) }}"
+                            href="{{ route('activity.objects', [
+                                'id' => $routine['routine_id']
+                            ]) }}"
                             onclick="playRoutineVoiceAndGo(
                                 event,
                                 this.href,
-                                '{{ asset('assets/audio/routines/' . $routine['id'] . '.mp3') }}'
+                                '{{ !empty($routine['audio_path'])
+                                    ? asset($routine['audio_path'])
+                                    : '' }}'
                             )"
                             class="text-decoration-none d-block h-100"
                         >
+
                             <div class="card ds-card routine-card text-center h-100">
 
                                 {{-- Step Number --}}
@@ -69,10 +74,10 @@
                                     {{-- Routine Animation / Icon --}}
                                     <div class="routine-icon-bubble mb-3">
 
-                                        @if (!empty($routine['animation']))
+                                        @if (!empty($routine['animation_path']))
 
                                             <dotlottie-player
-                                                src="{{ asset('assets/lottie/routines/' . $routine['animation']) }}"
+                                                src="{{ asset($routine['animation_path']) }}"
                                                 background="transparent"
                                                 speed="1"
                                                 class="routine-lottie"
@@ -81,21 +86,26 @@
                                             ></dotlottie-player>
 
                                         @else
+
                                             {{ $routine['icon'] ?? '⭐' }}
+
                                         @endif
 
                                     </div>
 
+                                    {{-- Routine Name --}}
                                     <h4 class="fw-bold mb-1 routine-title">
-                                        {{ $routine['name'] }}
+                                        {{ $routine['routine_name'] ?? 'Daily Routine' }}
                                     </h4>
 
+                                    {{-- Routine Description --}}
                                     <p class="ds-subtext small mb-3">
-                                        {{ $routine['description'] }}
+                                        {{ $routine['description'] ?? '' }}
                                     </p>
 
                                     {{-- Let's Play Button --}}
                                     <span class="btn-bubble-play">
+
                                         <span>Let's Play</span>
 
                                         <svg
@@ -108,36 +118,45 @@
                                                 d="M3 4L13 12L3 20H10L20 12L10 4H3Z"
                                                 fill="currentColor"
                                             />
+
                                             <path
                                                 d="M16 4L26 12L16 20H23L33 12L23 4H16Z"
                                                 fill="currentColor"
                                             />
                                         </svg>
+
                                     </span>
 
                                 </div>
+
                             </div>
+
                         </a>
 
                         {{-- Separate Speaker Button --}}
-                        <button
-                            type="button"
-                            class="routine-sound-btn"
-                            onclick="playRoutineVoiceOnly(
-                                event,
-                                '{{ asset('assets/audio/routines/' . $routine['id'] . '.mp3') }}'
-                            )"
-                            aria-label="Listen to {{ $routine['name'] }}"
-                            title="Tap to listen"
-                        >
-                            <i class="bi bi-volume-up-fill"></i>
-                        </button>
+                        @if (!empty($routine['audio_path']))
+
+                            <button
+                                type="button"
+                                class="routine-sound-btn"
+                                onclick="playRoutineVoiceOnly(
+                                    event,
+                                    '{{ asset($routine['audio_path']) }}'
+                                )"
+                                aria-label="Listen to {{ $routine['routine_name'] }}"
+                                title="Tap to listen"
+                            >
+                                <i class="bi bi-volume-up-fill"></i>
+                            </button>
+
+                        @endif
 
                     </div>
 
                 @empty
 
                     <div class="text-center py-5 w-100 routine-empty">
+
                         <h4 class="ds-heading">
                             No routines available yet.
                         </h4>
@@ -145,6 +164,7 @@
                         <p class="ds-subtext">
                             Please check again later!
                         </p>
+
                     </div>
 
                 @endforelse
@@ -158,17 +178,24 @@
 @endsection
 
 @push('styles')
+
 <link
     rel="stylesheet"
     href="{{ asset('assets/css/activity/routines.css') }}"
 >
+
 @endpush
 
 @push('scripts')
+
 <script
     src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
     type="module"
 ></script>
 
-<script src="{{ asset('assets/js/activity/routines.js') }}" defer></script>
+<script
+    src="{{ asset('assets/js/activity/routines.js') }}"
+    defer
+></script>
+
 @endpush

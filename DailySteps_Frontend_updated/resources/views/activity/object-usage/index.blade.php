@@ -1,3 +1,4 @@
+
 @extends('layouts.webapp')
 
 @section('title', 'Object Usage')
@@ -17,11 +18,11 @@
 
             <span class="ds-pill mb-2">
                 <span>✨</span>
-                <span>{{ $selectedRoutine['name'] }}</span>
+                <span>{{ $selectedRoutine['name'] ?? 'Daily Routine' }}</span>
             </span>
 
             <h2 class="ds-heading fs-2 mb-2 mt-2">
-                How to Use {{ $selectedObject['name'] }}
+                How to Use {{ $selectedObject['name'] ?? 'this object' }}
             </h2>
 
             <p class="ds-bubble-subtext mb-0">
@@ -40,9 +41,11 @@
                     @foreach ($steps as $index => $step)
 
                         @if ($index > 0)
+
                             <div class="trail-connector"
                                  id="step-connector-{{ $index }}">
                             </div>
+
                         @endif
 
                         <button type="button"
@@ -76,7 +79,17 @@
 
                         $stepAudioUrl = !empty($step['audio'])
                             ? asset($step['audio'])
-                            : asset('assets/audio/steps/' . $selectedObject['id'] . '_step' . $stepNumber . '.mp3');
+                            : asset('assets/audio/steps/' . ($selectedObject['id'] ?? '') . '_step' . $stepNumber . '.mp3');
+
+                        $animation = $step['animation'] ?? null;
+
+                        $animationPath = null;
+
+                        if (!empty($animation)) {
+                            $animationPath = str_starts_with($animation, 'assets/')
+                                ? $animation
+                                : 'assets/lottie/objects/' . ltrim($animation, '/');
+                        }
                     @endphp
 
                     <div class="step-slide {{ $index === 0 ? 'is-visible' : 'd-none' }}"
@@ -128,25 +141,19 @@
                                     Step {{ $stepNumber }} of {{ count($steps) }}
                                 </span>
 
-                                {{-- Step Animation / Image --}}
+                                {{-- Step Animation --}}
                                 <div class="step-stage mb-4">
 
-                                    @if (!empty($step['animation']))
+                                    @if (!empty($animationPath))
 
                                         <dotlottie-player
-                                            src="{{ asset('assets/lottie/objects/' . $step['animation']) }}"
+                                            src="{{ asset($animationPath) }}"
                                             background="transparent"
                                             speed="1"
                                             class="step-lottie"
                                             loop
                                             autoplay>
                                         </dotlottie-player>
-
-                                    @elseif (!empty($step['image']))
-
-                                        <img src="{{ asset('assets/images/usage/' . $selectedPeriod . '/' . $step['image']) }}"
-                                             alt="Step {{ $stepNumber }}"
-                                             class="img-fluid step-fallback-img">
 
                                     @else
 
@@ -159,7 +166,7 @@
                                 </div>
 
                                 <h3 class="ds-heading fs-4 mb-4 step-instruction">
-                                    {{ $step['instruction'] }}
+                                    {{ $step['instruction'] ?? '' }}
                                 </h3>
 
                                 {{-- Completion Button --}}
@@ -188,7 +195,9 @@
                                 @endif
 
                             </div>
+
                         </div>
+
                     </div>
 
                 @endforeach
@@ -208,7 +217,7 @@
 
                             <p class="ds-subtext fs-5 mb-4">
                                 You finished all the steps for
-                                <strong>{{ $selectedObject['name'] }}</strong>!
+                                <strong>{{ $selectedObject['name'] ?? 'this object' }}</strong>!
                             </p>
 
                             <div class="d-flex flex-nowrap justify-content-center align-items-center gap-2 gap-sm-3 w-100">
@@ -223,27 +232,34 @@
                                 </button>
 
                                 @if (Route::has('activity.assessment'))
+
                                     <a href="{{ route('activity.assessment', ['id' => $selectedObject['id']]) }}"
-                                        class="btn-ds-honey px-4 py-2">
+                                       class="btn-ds-honey px-4 py-2">
+
                                         Start Assessment
                                         <i class="bi bi-arrow-right"></i>
+
                                     </a>
+
                                 @else
+
                                     <button type="button"
                                             class="btn-ds-sage px-4 px-sm-5 py-3 fs-6"
-                                            disabled
-                                            title="Practice page has not been connected yet">
+                                            disabled>
 
-                                        Start Practice!
+                                        Start Assessment!
                                         <i class="bi bi-arrow-right"></i>
 
                                     </button>
+
                                 @endif
 
                             </div>
 
                         </div>
+
                     </div>
+
                 </div>
 
             </div>
@@ -251,6 +267,7 @@
         @else
 
             <div class="text-center py-5">
+
                 <h4 class="ds-heading">
                     No steps available yet.
                 </h4>
@@ -258,11 +275,13 @@
                 <p class="ds-subtext">
                     Please check again later!
                 </p>
+
             </div>
 
         @endif
 
     </div>
+
 </div>
 
 @endsection
@@ -273,8 +292,12 @@
 @endpush
 
 @push('scripts')
-<script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
-        type="module"></script>
+
+<script
+    src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+    type="module">
+</script>
 
 <script src="{{ asset('assets/js/activity/object-usage.js') }}" defer></script>
+
 @endpush
