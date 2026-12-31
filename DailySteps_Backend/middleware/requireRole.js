@@ -1,5 +1,5 @@
 const { createHash } = require('node:crypto');
-const db = require('../database/connection');
+const db = require('../config/db');
 
 function requireRole(requiredRole) {
   return async (req, res, next) => {
@@ -7,7 +7,9 @@ function requireRole(requiredRole) {
     const match = /^Bearer ([a-f0-9]{64})$/i.exec(authorization);
 
     if (!match) {
-      return res.status(401).json({ message: 'Please log in.' });
+      return res.status(401).json({
+        error: { code: 'UNAUTHORIZED', message: 'Please log in.' }
+      });
     }
 
     const tokenHash = createHash('sha256').update(match[1]).digest();
@@ -24,16 +26,22 @@ function requireRole(requiredRole) {
       const user = rows[0];
 
       if (!user) {
-        return res.status(401).json({ message: 'Please log in again.' });
+        return res.status(401).json({
+          error: { code: 'SESSION_EXPIRED', message: 'Please log in again.' }
+        });
       }
 
       if (user.role !== requiredRole) {
-        return res.status(403).json({ message: 'Access denied for this role.' });
+        return res.status(403).json({
+          error: { code: 'FORBIDDEN', message: 'Access denied for this role.' }
+        });
       }
 
       req.user = user;
-    } catch (error) {
-      return res.status(500).json({ message: 'Unable to check access right now.' });
+    } catch {
+      return res.status(500).json({
+        error: { code: 'INTERNAL_ERROR', message: 'Unable to check access right now.' }
+      });
     }
 
     next();
