@@ -1,3 +1,4 @@
+
 <?php
 
 return [
@@ -6,12 +7,6 @@ return [
     |--------------------------------------------------------------------------
     | Third Party Services
     |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
     */
 
     'postmark' => [
@@ -33,6 +28,14 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    // DailySteps Node.js Backend API
+    'dailysteps' => [
+        'api_url' => env(
+            'DAILYSTEPS_API_URL',
+            'http://127.0.0.1:3000/api'
+        ),
     ],
 
 ];

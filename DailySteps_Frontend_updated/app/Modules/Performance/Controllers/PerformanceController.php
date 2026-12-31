@@ -4,27 +4,21 @@ namespace App\Modules\Performance\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\ConnectionException;
 
 class PerformanceController extends Controller
 {
     /**
-     * Read data from a JSON file.
+     * Get the Node.js API base URL.
      */
-    private function getJsonData(string $filename): array
+    private function apiUrl(): string
     {
-        $path = storage_path('app/dummy/' . $filename);
-
-        if (!file_exists($path)) {
-            return [];
-        }
-
-        $data = json_decode(file_get_contents($path), true);
-
-        return is_array($data) ? $data : [];
+        return rtrim(config('services.dailysteps.api_url'), '/');
     }
 
     /**
-     * Ensure that only teachers can access performance pages.
+     * Ensure that only authenticated teachers can access performance pages.
      */
     private function getTeacher(Request $request): array
     {
@@ -34,7 +28,21 @@ class PerformanceController extends Controller
             abort(403, 'Only teachers can access this page.');
         }
 
+        if (!$request->session()->has('api_token')) {
+            abort(401, 'Your session has expired. Please log in again.');
+        }
+
         return $user;
+    }
+
+    /**
+     * Create an authenticated request to the Node.js API.
+     */
+    private function apiRequest(Request $request)
+    {
+        return Http::acceptJson()
+            ->withToken($request->session()->get('api_token'))
+            ->timeout(15);
     }
 
     /**
@@ -44,40 +52,35 @@ class PerformanceController extends Controller
     {
         $teacher = $this->getTeacher($request);
 
-        $users = $this->getJsonData('users.json')['users'] ?? [];
+        try {
+            $response = $this->apiRequest($request)
+                ->get($this->apiUrl() . '/performance/students');
 
-        $performances = $this->getJsonData('performance.json')['performances'] ?? [];
+            if (!$response->successful()) {
+                abort(
+                    $response->status() === 401 ? 401 : 502,
+                    'Unable to retrieve student performance. Please try again.'
+                );
+            }
 
-        $students = array_values(array_filter(
-            $users,
-            fn ($user) =>
-                ($user['role'] ?? '') === 'learner'
-                && (int) ($user['assigned_teacher_id'] ?? 0)
-                    === (int) $teacher['id']
-        ));
+            // Node.js returns the student list directly inside data.
+            $students = $response->json('data', []);
 
-        foreach ($students as &$student) {
+            if (!is_array($students)) {
+                $students = [];
+            }
 
-            $studentPerformance = collect($performances)->first(
-                fn ($performance) =>
-                    (int) ($performance['learner_id'] ?? 0)
-                    === (int) $student['id']
+            return view('performance.students.index', [
+                'teacher' => $teacher,
+                'students' => $students
+            ]);
+
+        } catch (ConnectionException $e) {
+            abort(
+                503,
+                'Unable to connect to the DailySteps backend. Please try again later.'
             );
-
-            $student['performance'] = $studentPerformance ?? [
-                'completed_activities' => 0,
-                'total_activities' => 0,
-                'assessment_attempts' => 0,
-                'average_score' => 0
-            ];
         }
-
-        unset($student);
-
-        return view('performance.students.index', [
-            'teacher' => $teacher,
-            'students' => $students
-        ]);
     }
 
     /**
@@ -87,381 +90,227 @@ class PerformanceController extends Controller
     {
         $teacher = $this->getTeacher($request);
 
-        $users = $this->getJsonData('users.json')['users'] ?? [];
+        try {
+            $response = $this->apiRequest($request)
+                ->get(
+                    $this->apiUrl() . '/performance/students/' . (int) $id
+                );
 
-        $performances = $this->getJsonData('performance.json')['performances'] ?? [];
+            if (!$response->successful()) {
 
-        // Find the selected learner.
-        $student = collect($users)->first(
-            fn ($user) =>
-                (int) ($user['id'] ?? 0) === (int) $id
-                && ($user['role'] ?? '') === 'learner'
-        );
-
-        if (!$student) {
-            abort(404, 'Student not found.');
-        }
-
-        // Verify that the learner belongs to this teacher.
-        if (
-            (int) ($student['assigned_teacher_id'] ?? 0)
-            !== (int) $teacher['id']
-        ) {
-            abort(403, 'You are not authorised to view this student.');
-        }
-
-        // Get learner performance.
-        $performance = collect($performances)->first(
-            fn ($record) =>
-                (int) ($record['learner_id'] ?? 0) === (int) $id
-        );
-
-        $performance = $performance ?? [
-            'completed_activities' => 0,
-            'total_activities' => 0,
-            'assessment_attempts' => 0,
-            'average_score' => 0,
-            'routines' => [],
-            'assessment_history' => [],
-            'activity_history' => []
-        ];
-
-        $assessmentHistory = $performance['assessment_history'] ?? [];
-
-        /*
-        |--------------------------------------------------------------------------
-        | Overall Assessment Analysis
-        |--------------------------------------------------------------------------
-        */
-
-        $totalWrongTaps = 0;
-        $totalStepsWithMistakes = 0;
-        $totalFirstTryCorrect = 0;
-        $totalQuestions = 0;
-        $totalDuration = 0;
-
-        $stepMistakeAnalysis = [];
-
-        foreach ($assessmentHistory as $assessment) {
-
-            $totalWrongTaps += (int) ($assessment['wrong_taps'] ?? 0);
-
-            $totalFirstTryCorrect += (int) (
-                $assessment['first_try_correct'] ?? 0
-            );
-
-            $totalQuestions += (int) (
-                $assessment['total_questions'] ?? 0
-            );
-
-            $totalDuration += (int) (
-                $assessment['duration_seconds'] ?? 0
-            );
-
-            $stepMistakes = $assessment['step_mistakes'] ?? [];
-
-            if (is_array($stepMistakes)) {
-
-                foreach ($stepMistakes as $stepNumber => $mistakeCount) {
-
-                    $mistakeCount = (int) $mistakeCount;
-
-                    if ($mistakeCount <= 0) {
-                        continue;
-                    }
-
-                    $totalStepsWithMistakes++;
-
-                    if (!isset($stepMistakeAnalysis[$stepNumber])) {
-                        $stepMistakeAnalysis[$stepNumber] = [
-                            'step' => $stepNumber,
-                            'mistake_count' => 0,
-                            'assessment_count' => 0
-                        ];
-                    }
-
-                    $stepMistakeAnalysis[$stepNumber]['mistake_count']
-                        += $mistakeCount;
-
-                    $stepMistakeAnalysis[$stepNumber]['assessment_count']++;
+                if ($response->status() === 404) {
+                    abort(404, 'Student not found or not assigned to this teacher.');
                 }
-            }
-        }
 
-        $assessmentCount = count($assessmentHistory);
-
-        $averageDuration = $assessmentCount > 0
-            ? round($totalDuration / $assessmentCount)
-            : 0;
-
-        $firstTryPercentage = $totalQuestions > 0
-            ? round(($totalFirstTryCorrect / $totalQuestions) * 100)
-            : 0;
-
-        /*
-        |--------------------------------------------------------------------------
-        | Performance by Daypart
-        |--------------------------------------------------------------------------
-        */
-
-        $periodDefinitions = [
-            'morning' => [
-                'label' => 'Morning',
-                'icon' => 'bi-sun-fill'
-            ],
-            'afternoon' => [
-                'label' => 'Afternoon',
-                'icon' => 'bi-brightness-high-fill'
-            ],
-            'evening' => [
-                'label' => 'Evening',
-                'icon' => 'bi-sunset-fill'
-            ],
-            'night' => [
-                'label' => 'Night',
-                'icon' => 'bi-moon-stars-fill'
-            ]
-        ];
-
-        $daypartAnalysis = [];
-
-        foreach ($periodDefinitions as $periodKey => $periodInfo) {
-
-            $routineProgress = $performance['routines'][$periodKey] ?? [];
-
-            $completed = (int) ($routineProgress['completed'] ?? 0);
-            $total = (int) ($routineProgress['total'] ?? 0);
-
-            $periodAssessments = array_values(array_filter(
-                $assessmentHistory,
-                fn ($assessment) =>
-                    strtolower($assessment['period'] ?? '') === $periodKey
-            ));
-
-            $periodScores = array_map(
-                fn ($assessment) => (float) ($assessment['score'] ?? 0),
-                $periodAssessments
-            );
-
-            $averageScore = count($periodScores) > 0
-                ? round(array_sum($periodScores) / count($periodScores))
-                : null;
-
-            $periodWrongTaps = array_sum(array_map(
-                fn ($assessment) => (int) ($assessment['wrong_taps'] ?? 0),
-                $periodAssessments
-            ));
-
-            $percentage = $total > 0
-                ? min(100, round(($completed / $total) * 100))
-                : 0;
-
-            $daypartAnalysis[$periodKey] = [
-                'label' => $periodInfo['label'],
-                'icon' => $periodInfo['icon'],
-                'completed' => $completed,
-                'total' => $total,
-                'completion_percentage' => $percentage,
-                'assessment_attempts' => count($periodAssessments),
-                'average_score' => $averageScore,
-                'wrong_taps' => $periodWrongTaps
-            ];
-        }
-
-        // Identify the daypart with the lowest recorded assessment score.
-        $assessedDayparts = array_filter(
-            $daypartAnalysis,
-            fn ($period) => $period['average_score'] !== null
-        );
-
-        $weakestDaypart = null;
-
-        if (!empty($assessedDayparts)) {
-
-            uasort(
-                $assessedDayparts,
-                fn ($a, $b) =>
-                    $a['average_score'] <=> $b['average_score']
-            );
-
-            $weakestDaypart = reset($assessedDayparts);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Routine and Object Weakness Analysis
-        |--------------------------------------------------------------------------
-        */
-
-        $routineAnalysis = [];
-
-        foreach ($assessmentHistory as $assessment) {
-
-            $routineName = $assessment['routine_name'] ?? 'Unknown Routine';
-            $objectName = $assessment['object_name'] ?? 'Unknown Object';
-
-            $key = ($assessment['routine_id'] ?? '') . '_'
-                . ($assessment['object_id'] ?? '');
-
-            if (!isset($routineAnalysis[$key])) {
-
-                $routineAnalysis[$key] = [
-                    'routine_name' => $routineName,
-                    'object_name' => $objectName,
-                    'period' => $assessment['period'] ?? '',
-                    'attempts' => 0,
-                    'total_score' => 0,
-                    'wrong_taps' => 0,
-                    'steps_with_mistakes' => 0
-                ];
-            }
-
-            $routineAnalysis[$key]['attempts']++;
-
-            $routineAnalysis[$key]['total_score']
-                += (float) ($assessment['score'] ?? 0);
-
-            $routineAnalysis[$key]['wrong_taps']
-                += (int) ($assessment['wrong_taps'] ?? 0);
-
-            $mistakes = $assessment['step_mistakes'] ?? [];
-
-            if (is_array($mistakes)) {
-
-                foreach ($mistakes as $count) {
-
-                    if ((int) $count > 0) {
-                        $routineAnalysis[$key]['steps_with_mistakes']++;
-                    }
+                if ($response->status() === 403) {
+                    abort(403, 'You are not authorised to view this student.');
                 }
+
+                if ($response->status() === 401) {
+                    abort(401, 'Your session has expired. Please log in again.');
+                }
+
+                abort(
+                    502,
+                    'Unable to retrieve student performance. Please try again.'
+                );
             }
-        }
 
-        foreach ($routineAnalysis as &$routine) {
+            // Retrieve the complete performance response.
+            $data = $response->json('data', []);
 
-            $routine['average_score'] = $routine['attempts'] > 0
-                ? round($routine['total_score'] / $routine['attempts'])
-                : 0;
+            $student = $data['student'] ?? [];
 
-        }
+            $performance = $data['performance'] ?? [];
 
-        unset($routine);
+            /*
+            |--------------------------------------------------------------------------
+            | Overall Assessment Analysis
+            |--------------------------------------------------------------------------
+            */
 
-        // Lowest average score first.
-        $routineWeaknesses = array_values($routineAnalysis);
+            $totalWrongTaps = (int) ($data['totalWrongTaps'] ?? 0);
 
-        usort(
-            $routineWeaknesses,
-            fn ($a, $b) =>
-                $a['average_score'] <=> $b['average_score']
-        );
+            $totalFirstTryCorrect = (int) (
+                $data['totalFirstTryCorrect'] ?? 0
+            );
 
-        // Most frequently mistaken steps first.
-        $stepWeaknesses = array_values($stepMistakeAnalysis);
+            $totalQuestions = (int) (
+                $data['totalQuestions'] ?? 0
+            );
 
-        usort(
-            $stepWeaknesses,
-            fn ($a, $b) =>
-                $b['mistake_count'] <=> $a['mistake_count']
-        );
+            $averageDuration = (int) (
+                $data['averageDuration'] ?? 0
+            );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Teacher Recommendations
-        |--------------------------------------------------------------------------
-        */
+            $firstTryPercentage = (int) (
+                $data['firstTryPercentage'] ?? 0
+            );
 
-        $recommendations = [];
+            $assessmentHistory = $performance['assessment_history'] ?? [];
 
-        if ($assessmentCount === 0) {
+            /*
+            |--------------------------------------------------------------------------
+            | Performance by Daypart
+            |--------------------------------------------------------------------------
+            */
 
-            $recommendations[] = [
-                'title' => 'Assessment data not available',
-                'description' =>
-                    'Complete an assessment to identify the learner\'s strengths and areas for improvement.'
+            $periodDefinitions = [
+                'morning' => [
+                    'label' => 'Morning',
+                    'icon' => 'bi-sun-fill'
+                ],
+                'afternoon' => [
+                    'label' => 'Afternoon',
+                    'icon' => 'bi-brightness-high-fill'
+                ],
+                'evening' => [
+                    'label' => 'Evening',
+                    'icon' => 'bi-sunset-fill'
+                ],
+                'night' => [
+                    'label' => 'Night',
+                    'icon' => 'bi-moon-stars-fill'
+                ]
             ];
 
-        } else {
+            $daypartAnalysis = [];
 
-            if ($weakestDaypart !== null) {
+            foreach ($periodDefinitions as $periodKey => $periodInfo) {
 
-                $recommendations[] = [
-                    'title' => 'Review ' . strtolower($weakestDaypart['label']) . ' routines',
-                    'description' =>
-                        'This daypart has the lowest recorded average assessment score of '
-                        . $weakestDaypart['average_score']
-                        . '%. Consider providing additional practice.'
+                // Find the corresponding daypart analysis from Node.js.
+                $periodData = collect(
+                    $data['daypartAnalysis'] ?? []
+                )->first(
+                    fn ($item) =>
+                        strtolower($item['period'] ?? '') === $periodKey
+                );
+
+                $periodData = $periodData ?? [];
+
+                $daypartAnalysis[$periodKey] = [
+                    'label' => $periodInfo['label'],
+                    'icon' => $periodInfo['icon'],
+
+                    'completed' => (int) (
+                        $periodData['routines_completed'] ?? 0
+                    ),
+
+                    'total' => (int) (
+                        $periodData['total_routines'] ?? 0
+                    ),
+
+                    'completion_percentage' => (int) (
+                        $periodData['completion_percentage'] ?? 0
+                    ),
+
+                    'assessment_attempts' => (int) (
+                        $periodData['assessment_attempts'] ?? 0
+                    ),
+
+                    'average_score' => $periodData['average_score'] ?? null,
+
+                    'wrong_taps' => (int) (
+                        $periodData['wrong_taps'] ?? 0
+                    )
                 ];
             }
 
-            if (!empty($routineWeaknesses)) {
+            $weakestDaypart = $data['weakestDaypart'] ?? null;
 
-                $weakestRoutine = $routineWeaknesses[0];
+            /*
+            |--------------------------------------------------------------------------
+            | Routine and Object Weakness Analysis
+            |--------------------------------------------------------------------------
+            */
 
-                $recommendations[] = [
-                    'title' => 'Practise ' . $weakestRoutine['routine_name'],
-                    'description' =>
-                        'The average assessment score for '
-                        . $weakestRoutine['object_name']
-                        . ' is '
-                        . $weakestRoutine['average_score']
-                        . '%. Review the activity steps with the learner.'
+            $routineWeaknesses = $data['routineWeaknesses'] ?? [];
+
+            /*
+            |--------------------------------------------------------------------------
+            | Frequently Mistaken Steps
+            |--------------------------------------------------------------------------
+            |
+            | Node.js uses step_number.
+            | The existing Laravel Blade view expects step.
+            |
+            */
+
+            $stepWeaknesses = collect(
+                $data['stepWeaknesses'] ?? []
+            )->map(function ($step) {
+
+                return [
+                    'step' => $step['step_number'] ?? null,
+
+                    'mistake_count' => (int) (
+                        $step['mistake_count'] ?? 0
+                    ),
+
+                    'assessment_count' => (int) (
+                        $step['assessment_count'] ?? 0
+                    )
                 ];
-            }
 
-            if (!empty($stepWeaknesses)) {
+            })->values()->all();
 
-                $weakestStep = $stepWeaknesses[0];
+            /*
+            |--------------------------------------------------------------------------
+            | Teacher Recommendations
+            |--------------------------------------------------------------------------
+            */
 
-                $recommendations[] = [
-                    'title' => 'Review frequently mistaken steps',
-                    'description' =>
-                        'Step '
-                        . $weakestStep['step']
-                        . ' has recorded mistakes '
-                        . $weakestStep['mistake_count']
-                        . ' times. Provide more guided practice for this step.'
-                ];
-            }
+            $recommendations = $data['recommendations'] ?? [];
 
-            if (
-                $totalStepsWithMistakes === 0
-                && $totalWrongTaps === 0
-            ) {
+            /*
+            |--------------------------------------------------------------------------
+            | Send Data to Existing Blade View
+            |--------------------------------------------------------------------------
+            */
 
-                $recommendations[] = [
-                    'title' => 'Continue reinforcing learning',
-                    'description' =>
-                        'No assessment mistakes have been recorded in the available history. Continue practising to reinforce the learner\'s skills.'
-                ];
-            }
+            return view('performance.student-performance.index', [
+
+                'teacher' => $teacher,
+
+                'student' => $student,
+
+                'performance' => $performance,
+
+                'totalWrongTaps' => $totalWrongTaps,
+
+                'totalStepsWithMistakes' => count(
+                    array_filter(
+                        $stepWeaknesses,
+                        fn ($step) => $step['mistake_count'] > 0
+                    )
+                ),
+
+                'totalFirstTryCorrect' => $totalFirstTryCorrect,
+
+                'totalQuestions' => $totalQuestions,
+
+                'firstTryPercentage' => $firstTryPercentage,
+
+                'averageDuration' => $averageDuration,
+
+                'daypartAnalysis' => $daypartAnalysis,
+
+                'weakestDaypart' => $weakestDaypart,
+
+                'routineWeaknesses' => $routineWeaknesses,
+
+                'stepWeaknesses' => $stepWeaknesses,
+
+                'recommendations' => $recommendations
+
+            ]);
+
+        } catch (ConnectionException $e) {
+
+            abort(
+                503,
+                'Unable to connect to the DailySteps backend. Please try again later.'
+            );
         }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Send Data to View
-        |--------------------------------------------------------------------------
-        */
-
-        return view('performance.student-performance.index', [
-            'teacher' => $teacher,
-            'student' => $student,
-            'performance' => $performance,
-
-            'totalWrongTaps' => $totalWrongTaps,
-            'totalStepsWithMistakes' => $totalStepsWithMistakes,
-            'totalFirstTryCorrect' => $totalFirstTryCorrect,
-            'totalQuestions' => $totalQuestions,
-            'firstTryPercentage' => $firstTryPercentage,
-            'averageDuration' => $averageDuration,
-
-            'daypartAnalysis' => $daypartAnalysis,
-            'weakestDaypart' => $weakestDaypart,
-
-            'routineWeaknesses' => $routineWeaknesses,
-            'stepWeaknesses' => $stepWeaknesses,
-
-            'recommendations' => $recommendations
-        ]);
     }
 }

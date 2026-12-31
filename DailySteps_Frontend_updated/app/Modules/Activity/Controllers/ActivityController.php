@@ -4,6 +4,8 @@ namespace App\Modules\Activity\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\ConnectionException;
 
 class ActivityController extends Controller
 {
@@ -193,21 +195,43 @@ class ActivityController extends Controller
     }
 
     /**
-     * Save a completed assessment result into performance.json.
+     * Submit a completed assessment to the Node.js API.
      */
     public function storeAssessmentResult(Request $request)
     {
-        // Only logged-in learners can submit assessment results.
-        $learner = session('auth_user');
+        /*
+        |--------------------------------------------------------------------------
+        | 1. Verify Learner Authentication
+        |--------------------------------------------------------------------------
+        */
+
+        $learner = $request->session()->get('auth_user');
 
         if (
-            empty($learner) ||
-            ($learner['role'] ?? null) !== 'learner'
+            !$learner ||
+            ($learner['role'] ?? '') !== 'learner'
         ) {
             abort(403, 'Only learners can submit assessment results.');
         }
 
-        // Validate the submitted assessment data.
+        /*
+        |--------------------------------------------------------------------------
+        | 2. Retrieve API Token
+        |--------------------------------------------------------------------------
+        */
+
+        $token = $request->session()->get('api_token');
+
+        if (!$token) {
+            abort(401, 'Your session has expired. Please log in again.');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | 3. Validate Assessment Data
+        |--------------------------------------------------------------------------
+        */
+
         $validated = $request->validate([
             'routine_id' => ['required', 'integer', 'min:1'],
             'object_id' => ['required', 'integer', 'min:1'],
@@ -233,228 +257,97 @@ class ActivityController extends Controller
             ], 422);
         }
 
-        // Retrieve the official routine and object information.
-        $routinePath = storage_path('app/dummy/daily_routines.json');
+        /*
+        |--------------------------------------------------------------------------
+        | 4. Prepare Node.js API Request
+        |--------------------------------------------------------------------------
+        */
 
-        if (!file_exists($routinePath)) {
-            abort(500, 'Daily routines data file not found.');
-        }
-
-        $allRoutines = json_decode(file_get_contents($routinePath), true);
-
-        if (!is_array($allRoutines)) {
-            abort(500, 'Unable to read daily routines data.');
-        }
-
-        $selectedPeriod = null;
-        $selectedRoutine = null;
-        $selectedObject = null;
-
-        foreach ($allRoutines as $period => $routines) {
-            foreach ($routines as $routine) {
-                if ((int) $routine['id'] !== (int) $validated['routine_id']) {
-                    continue;
-                }
-
-                foreach ($routine['objects'] ?? [] as $object) {
-                    if ((int) $object['id'] === (int) $validated['object_id']) {
-                        $selectedPeriod = $period;
-                        $selectedRoutine = $routine;
-                        $selectedObject = $object;
-                        break 3;
-                    }
-                }
-            }
-        }
-
-        if (!$selectedRoutine || !$selectedObject) {
-            return response()->json([
-                'success' => false,
-                'message' => 'The selected routine or object could not be found.'
-            ], 404);
-        }
-
-        // Confirm that the submitted number of steps matches the actual object.
-        $actualTotalSteps = count($selectedObject['steps'] ?? []);
-
-        if (
-            $actualTotalSteps < 1 ||
-            $validated['total_steps'] !== $actualTotalSteps
-        ) {
-            return response()->json([
-                'success' => false,
-                'message' => 'The submitted assessment steps are invalid.'
-            ], 422);
-        }
-
-        // Calculate first-try correct steps from the mistake records.
-        $stepMistakes = $validated['step_mistakes'] ?? [];
-
-        $stepsWithMistakes = count(array_filter(
-            $stepMistakes,
-            fn ($mistakes) => (int) $mistakes > 0
-        ));
-
-        $firstTryCorrect = max(
-            0,
-            $actualTotalSteps - $stepsWithMistakes
+        $apiUrl = rtrim(
+            config('services.dailysteps.api_url'),
+            '/'
         );
 
-        // Calculate the score based on first-try correct answers.
-        $score = (int) round(
-            ($firstTryCorrect / $actualTotalSteps) * 100
-        );
-
-        $performancePath = storage_path('app/dummy/performance.json');
-
-        if (!file_exists($performancePath)) {
-            abort(500, 'Performance data file not found.');
-        }
+        $payload = [
+            'routine_id' => (int) $validated['routine_id'],
+            'object_id' => (int) $validated['object_id'],
+            'total_steps' => (int) $validated['total_steps'],
+            'total_taps' => (int) $validated['total_taps'],
+            'wrong_taps' => (int) $validated['wrong_taps'],
+            'duration_seconds' => (int) $validated['duration_seconds'],
+            'step_mistakes' => $validated['step_mistakes'] ?? []
+        ];
 
         /*
-         * Lock the file while reading and updating it to reduce
-         * the risk of simultaneous submissions overwriting results.
-         */
-        $file = fopen($performancePath, 'c+');
-
-        if (!$file) {
-            abort(500, 'Unable to access performance data.');
-        }
+        |--------------------------------------------------------------------------
+        | 5. Submit Assessment to Node.js Backend
+        |--------------------------------------------------------------------------
+        */
 
         try {
-            if (!flock($file, LOCK_EX)) {
-                abort(500, 'Unable to lock performance data.');
-            }
-
-            rewind($file);
-
-            $jsonContent = stream_get_contents($file);
-            $performanceData = json_decode($jsonContent, true);
-
-            if (!is_array($performanceData)) {
-                abort(500, 'Unable to read performance data.');
-            }
-
-            $performanceData['performances'] ??= [];
-
-            $learnerId = (int) $learner['id'];
-
-            // Find this learner's existing performance record.
-            $performanceIndex = null;
-
-            foreach ($performanceData['performances'] as $index => $record) {
-                if ((int) ($record['learner_id'] ?? 0) === $learnerId) {
-                    $performanceIndex = $index;
-                    break;
-                }
-            }
-
-            // Create a record if this learner has no performance data yet.
-            if ($performanceIndex === null) {
-                $performanceData['performances'][] = [
-                    'learner_id' => $learnerId,
-                    'completed_activities' => 0,
-                    'total_activities' => 0,
-                    'assessment_attempts' => 0,
-                    'average_score' => 0,
-                    'routines' => [
-                        'morning' => ['completed' => 0, 'total' => 0],
-                        'afternoon' => ['completed' => 0, 'total' => 0],
-                        'evening' => ['completed' => 0, 'total' => 0],
-                        'night' => ['completed' => 0, 'total' => 0]
-                    ],
-                    'assessment_history' => [],
-                    'activity_history' => []
-                ];
-
-                $performanceIndex = array_key_last(
-                    $performanceData['performances']
+            $response = Http::acceptJson()
+                ->withToken($token)
+                ->timeout(15)
+                ->post(
+                    $apiUrl . '/assessment/submit',
+                    $payload
                 );
+
+            /*
+            |--------------------------------------------------------------------------
+            | 6. Handle Node.js API Errors
+            |--------------------------------------------------------------------------
+            */
+
+            if (!$response->successful()) {
+
+                if ($response->status() === 401) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Your session has expired. Please log in again.'
+                    ], 401);
+                }
+
+                return response()->json([
+                    'success' => false,
+                    'message' => $response->json('message')
+                        ?? 'Unable to save assessment results.'
+                ], $response->status());
             }
 
-            $record = &$performanceData['performances'][$performanceIndex];
+            /*
+            |--------------------------------------------------------------------------
+            | 7. Retrieve Saved Assessment Result
+            |--------------------------------------------------------------------------
+            */
 
-            $record['assessment_history'] ??= [];
+            $data = $response->json('data', []);
 
-            $previousAttempts = (int) ($record['assessment_attempts'] ?? 0);
-            $previousAverage = (float) ($record['average_score'] ?? 0);
+            $result = array_merge($data, [
+                'total_steps' => $data['total_questions']
+                    ?? $validated['total_steps']
+            ]);
 
-            // Generate a unique assessment history ID for this learner.
-            $historyIds = array_map(
-                fn ($item) => (int) ($item['id'] ?? 0),
-                $record['assessment_history']
-            );
+            /*
+            |--------------------------------------------------------------------------
+            | 8. Return Successful Response
+            |--------------------------------------------------------------------------
+            */
 
-            $nextHistoryId = empty($historyIds)
-                ? 1
-                : max($historyIds) + 1;
+            return response()->json([
+                'success' => true,
+                'message' => $response->json('message')
+                    ?? 'Assessment result saved successfully.',
+                'result' => $result,
+                'data' => $data
+            ]);
 
-            $assessmentDate = now()->toDateString();
+        } catch (ConnectionException $e) {
 
-            // Save the completed assessment.
-            $record['assessment_history'][] = [
-                'id' => $nextHistoryId,
-                'routine_id' => (int) $selectedRoutine['id'],
-                'routine_name' => $selectedRoutine['name'],
-                'object_id' => (int) $selectedObject['id'],
-                'object_name' => $selectedObject['name'],
-                'period' => $selectedPeriod,
-                'date' => $assessmentDate,
-                'score' => $score,
-                'correct_answers' => $firstTryCorrect,
-                'total_questions' => $actualTotalSteps,
-                'first_try_correct' => $firstTryCorrect,
-                'total_taps' => (int) $validated['total_taps'],
-                'wrong_taps' => (int) $validated['wrong_taps'],
-                'duration_seconds' => (int) $validated['duration_seconds'],
-                'step_mistakes' => $stepMistakes,
-                'status' => 'completed'
-            ];
-
-            // Update the learner's overall assessment statistics.
-            $newAttempts = $previousAttempts + 1;
-
-            $record['assessment_attempts'] = $newAttempts;
-
-            $record['average_score'] = (int) round(
-                (
-                    ($previousAverage * $previousAttempts) + $score
-                ) / $newAttempts
-            );
-
-            // Write the updated JSON data.
-            $updatedJson = json_encode(
-                $performanceData,
-                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-            );
-
-            if ($updatedJson === false) {
-                abort(500, 'Unable to encode performance data.');
-            }
-
-            rewind($file);
-            ftruncate($file, 0);
-
-            if (fwrite($file, $updatedJson) === false) {
-                abort(500, 'Unable to save assessment results.');
-            }
-
-            fflush($file);
-
-        } finally {
-            flock($file, LOCK_UN);
-            fclose($file);
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to connect to the DailySteps backend. Please try again later.'
+            ], 503);
         }
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Assessment result saved successfully.',
-            'result' => [
-                'score' => $score,
-                'first_try_correct' => $firstTryCorrect,
-                'total_steps' => $actualTotalSteps,
-                'assessment_attempts' => $newAttempts
-            ]
-        ]);
     }
 }

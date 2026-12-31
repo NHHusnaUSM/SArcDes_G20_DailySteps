@@ -4,65 +4,70 @@ namespace App\Modules\Authentication\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Client\ConnectionException;
 
 class AuthenticationController extends Controller
 {
-    private function getUsers()
+    /**
+     * Get the Node.js API base URL.
+     */
+    private function apiUrl()
     {
-        $path = storage_path('app/dummy/users.json');
-
-        if (!file_exists($path)) {
-            return [];
-        }
-
-        $data = json_decode(file_get_contents($path), true);
-
-        return $data['users'] ?? [];
+        return rtrim(config('services.dailysteps.api_url'), '/');
     }
 
-    private function saveUsers(array $users)
-    {
-        $path = storage_path('app/dummy/users.json');
-
-        $directory = dirname($path);
-
-        if (!is_dir($directory)) {
-            mkdir($directory, 0755, true);
-        }
-
-        $data = [
-            'users' => array_values($users)
-        ];
-
-        file_put_contents(
-            $path,
-            json_encode(
-                $data,
-                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
-            ),
-            LOCK_EX
-        );
-    }
-
+    /**
+     * Display the login page.
+     */
     public function showLogin()
     {
         return view('authentication.login.index');
     }
 
+    /**
+     * Display the registration page with available teachers.
+     */
     public function showRegister()
     {
-        $teachers = array_filter(
-            $this->getUsers(),
-            fn ($user) => ($user['role'] ?? '') === 'teacher'
-        );
+        $teachers = [];
+
+        try {
+            $response = Http::acceptJson()
+                ->timeout(10)
+                ->get($this->apiUrl() . '/auth/teachers');
+
+            if ($response->successful()) {
+                $teachers = collect($response->json('data', []))
+                    ->map(function ($teacher) {
+                        return [
+                            'id' => $teacher['user_id'],
+                            'name' => $teacher['name'],
+                            'email' => $teacher['email'],
+                            'role' => 'teacher',
+                        ];
+                    })
+                    ->values()
+                    ->all();
+            }
+        } catch (ConnectionException $e) {
+            return view('authentication.register.index', [
+                'teachers' => [],
+            ])->with(
+                'error',
+                'Unable to connect to the server. Please try again later.'
+            );
+        }
 
         return view('authentication.register.index', [
-            'teachers' => array_values($teachers)
+            'teachers' => $teachers,
         ]);
     }
 
+    /**
+     * Register a new teacher or learner through the Node.js API.
+     */
     public function register(Request $request)
     {
         $disabilityOptions = [
@@ -74,7 +79,7 @@ class AuthenticationController extends Controller
             'Speech and Language Disability',
             'Multiple Disabilities',
             'Other',
-            'Prefer not to disclose'
+            'Prefer not to disclose',
         ];
 
         $rules = [
@@ -85,161 +90,182 @@ class AuthenticationController extends Controller
         ];
 
         if ($request->role === 'learner') {
-
             $rules['assigned_teacher_id'] = [
                 'required',
-                'integer'
+                'integer',
             ];
 
             $rules['disability_types'] = [
                 'nullable',
-                'array'
+                'array',
             ];
 
             $rules['disability_types.*'] = [
                 'string',
-                'in:' . implode(',', $disabilityOptions)
+                'in:' . implode(',', $disabilityOptions),
             ];
         }
 
-        $validator = Validator::make(
+        $validated = Validator::make(
             $request->all(),
             $rules
-        );
+        )->validate();
 
-        $validator->after(function ($validator) use ($request) {
-
-            $users = $this->getUsers();
-
-            $emailExists = collect($users)->contains(
-                fn ($user) =>
-                    strtolower($user['email']) === strtolower($request->email)
-            );
-
-            if ($emailExists) {
-                $validator->errors()->add(
-                    'email',
-                    'This email address is already registered.'
-                );
-            }
-
-            if ($request->role === 'learner') {
-
-                $teacherExists = collect($users)->contains(
-                    fn ($user) =>
-                        (int) $user['id'] === (int) $request->assigned_teacher_id
-                        && ($user['role'] ?? '') === 'teacher'
-                );
-
-                if (!$teacherExists) {
-                    $validator->errors()->add(
-                        'assigned_teacher_id',
-                        'Please select a valid teacher.'
-                    );
-                }
-            }
-        });
-
-        $validated = $validator->validate();
-
-        $users = $this->getUsers();
-
-        $nextId = empty($users)
-            ? 1
-            : max(array_column($users, 'id')) + 1;
-
-        $newUser = [
-            'id' => $nextId,
+        // Prepare registration data for the Node.js API.
+        $payload = [
             'name' => $validated['name'],
             'email' => strtolower($validated['email']),
-            'password' => Hash::make($validated['password']),
-            'role' => $validated['role'],
-            'created_at' => now()->toDateString()
+            'password' => $validated['password'],
         ];
 
+        // Learner registration requires teacher assignment
+        // and disability information.
         if ($validated['role'] === 'learner') {
-
-            $newUser['assigned_teacher_id'] =
+            $payload['teacher_id'] =
                 (int) $validated['assigned_teacher_id'];
 
-            $newUser['disability_types'] =
+            $payload['disability_types'] =
                 $validated['disability_types'] ?? [];
         }
 
-        $users[] = $newUser;
+        $endpoint = $validated['role'] === 'teacher'
+            ? '/auth/register/teacher'
+            : '/auth/register/learner';
 
-        $this->saveUsers($users);
+        try {
+            $response = Http::acceptJson()
+                ->timeout(10)
+                ->post($this->apiUrl() . $endpoint, $payload);
+
+            if (!$response->successful()) {
+                $errors = $response->json('errors');
+
+                if (is_array($errors) && !empty($errors)) {
+                    return back()
+                        ->withErrors($errors)
+                        ->withInput($request->except(
+                            'password',
+                            'password_confirmation'
+                        ));
+                }
+
+                return back()
+                    ->withErrors([
+                        'email' => $response->json('message')
+                            ?? 'Registration failed. Please try again.',
+                    ])
+                    ->withInput($request->except(
+                        'password',
+                        'password_confirmation'
+                    ));
+            }
+
+            return redirect()
+                ->route('authentication.login')
+                ->with(
+                    'success',
+                    'Your account has been registered successfully. Please log in.'
+                );
+
+        } catch (ConnectionException $e) {
+            return back()
+                ->withErrors([
+                    'email' => 'Unable to connect to the server. Please try again later.',
+                ])
+                ->withInput($request->except(
+                    'password',
+                    'password_confirmation'
+                ));
+        }
+    }
+
+    /**
+     * Authenticate a user through the Node.js API.
+     */
+    public function login(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        try {
+            $response = Http::acceptJson()
+                ->timeout(10)
+                ->post($this->apiUrl() . '/auth/login', [
+                    'email' => strtolower($validated['email']),
+                    'password' => $validated['password'],
+                ]);
+
+            if (!$response->successful()) {
+                return back()
+                    ->withErrors([
+                        'email' => $response->json('message')
+                            ?? 'Invalid email address or password.',
+                    ])
+                    ->onlyInput('email');
+            }
+
+            $user = $response->json('data.user');
+            $token = $response->json('data.token');
+
+            if (!$user || !$token) {
+                return back()
+                    ->withErrors([
+                        'email' => 'Unable to complete login. Please try again.',
+                    ])
+                    ->onlyInput('email');
+            }
+
+            // Regenerate the session after successful authentication.
+            $request->session()->regenerate();
+
+            // Map Node.js user_id to Laravel's existing id field.
+            $sessionUser = [
+                'id' => $user['user_id'],
+                'name' => $user['name'],
+                'email' => $user['email'],
+                'role' => $user['role'],
+            ];
+
+            // Store the authenticated user and API token in the session.
+            $request->session()->put('auth_user', $sessionUser);
+            $request->session()->put('api_token', $token);
+
+            // Redirect according to the user's role.
+            if ($user['role'] === 'teacher') {
+                return redirect()->route('performance.students');
+            }
+
+            return redirect()->route('activity.dashboard');
+
+        } catch (ConnectionException $e) {
+            return back()
+                ->withErrors([
+                    'email' => 'Unable to connect to the server. Please try again later.',
+                ])
+                ->onlyInput('email');
+        }
+    }
+
+    /**
+     * Log out the user and clear the session.
+     */
+    public function logout(Request $request)
+    {
+        $request->session()->forget([
+            'auth_user',
+            'api_token',
+        ]);
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()
             ->route('authentication.login')
             ->with(
                 'success',
-                'Your account has been registered successfully. Please log in.'
+                'You have logged out successfully.'
             );
-    }
-
-    public function login(Request $request)
-    {
-        $validated = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string']
-        ]);
-
-        $users = $this->getUsers();
-
-        $user = collect($users)->first(
-            fn ($user) =>
-                strtolower($user['email']) === strtolower($validated['email'])
-        );
-
-        if (
-            !$user ||
-            !Hash::check($validated['password'], $user['password'])
-        ) {
-            return back()
-                ->withErrors([
-                    'email' => 'Invalid email address or password.'
-                ])
-                ->onlyInput('email');
-        }
-
-        $request->session()->regenerate();
-
-        $sessionUser = [
-            'id' => $user['id'],
-            'name' => $user['name'],
-            'email' => $user['email'],
-            'role' => $user['role']
-        ];
-
-        if (($user['role'] ?? '') === 'learner') {
-
-            $sessionUser['assigned_teacher_id'] =
-                $user['assigned_teacher_id'] ?? null;
-
-            $sessionUser['disability_types'] =
-                $user['disability_types'] ?? [];
-        }
-
-        $request->session()->put('auth_user', $sessionUser);
-
-        if ($user['role'] === 'teacher') {
-            return redirect()->route('performance.students');
-        }
-
-        return redirect()->route('activity.dashboard');
-    }
-
-    public function logout(Request $request)
-    {
-        $request->session()->forget('auth_user');
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
-
-        return redirect()
-            ->route('authentication.login')
-            ->with('success', 'You have logged out successfully.');
     }
 }
